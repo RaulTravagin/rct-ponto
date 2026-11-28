@@ -32,13 +32,13 @@ export default function NotFound() {
       <main className="container flex min-h-[70vh] items-center justify-center py-12">
         <section className="ficha w-full max-w-md p-6 text-center">
           <div className="mb-4 flex justify-center">
-            <span className="flex h-14 w-14 items-center justify-center border-2 border-foreground bg-secondary">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary">
               <FileQuestion className="h-7 w-7 text-secondary-foreground" />
             </span>
           </div>
 
-          <p className="rotulo">Erro 404</p>
-          <h1 className="titulo-industrial mt-1 text-4xl">Página não encontrada</h1>
+          <p className="text-[12px] font-medium text-muted-foreground">Erro 404</p>
+          <h1 className="mt-1 text-[28px] font-bold tracking-tight">Página não encontrada</h1>
 
           <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">
             O endereço que você tentou abrir não existe ou foi alterado.

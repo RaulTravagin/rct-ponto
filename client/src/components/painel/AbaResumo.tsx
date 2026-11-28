@@ -113,9 +113,9 @@ function TabelaResumo({
 
   return (
     <section className="ficha">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-foreground/15 px-4 py-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border px-4 py-3">
         <div>
-          <h2 className="font-display text-[13px] font-bold uppercase tracking-[0.14em]">
+          <h2 className="text-[13px] font-bold ">
             {titulo}
           </h2>
           <p className="mt-0.5 text-[11.5px] text-muted-foreground">{descricao}</p>
@@ -144,7 +144,7 @@ function TabelaResumo({
                     {formatarRotulo ? formatarRotulo(grupo.rotulo) : grupo.rotulo}
                   </p>
                   {grupo.detalhe && (
-                    <p className="text-[10.5px] uppercase tracking-wide text-muted-foreground">
+                    <p className="text-[10.5px] tracking-wide text-muted-foreground">
                       {grupo.detalhe}
                     </p>
                   )}
@@ -176,8 +176,8 @@ function TabelaResumo({
           </tbody>
           {grupos.length > 0 && (
             <tfoot>
-              <tr className="border-t-2 border-foreground/30 bg-muted/30">
-                <td className="px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.1em]">
+              <tr className="border-t border-border bg-muted/30">
+                <td className="px-4 py-2 text-[11px] font-bold ">
                   Total
                 </td>
                 <td className="numero-ponto px-2 py-2 text-[12px] font-bold">

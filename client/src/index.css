@@ -40,79 +40,79 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Narrow", "Archivo", ui-sans-serif, sans-serif;
-  --font-mono: "Archivo", ui-monospace, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-monospace, monospace;
 }
 
 :root {
-  --primary: #101010;
-  --primary-foreground: #fbf7ec;
-  --sidebar-primary: #101010;
-  --sidebar-primary-foreground: #fbf7ec;
-  --chart-1: #101010;
-  --chart-2: #e8b23a;
-  --chart-3: #6b6b6b;
-  --chart-4: #8a5a00;
-  --chart-5: #3f3f3f;
-  --radius: 0.2rem;
-  --background: #f3efe4;
-  --foreground: #101010;
-  --card: #fffdf7;
-  --card-foreground: #101010;
-  --popover: #fffdf7;
-  --popover-foreground: #101010;
-  --secondary: #e8b23a;
-  --secondary-foreground: #101010;
-  --muted: #e9e3d4;
-  --muted-foreground: #6e6656;
-  --accent: #e8b23a;
-  --accent-foreground: #101010;
-  --destructive: #8a5a00;
-  --destructive-foreground: #fff8ee;
-  --border: #d5ccb8;
-  --input: #d5ccb8;
-  --ring: #101010;
-  --sidebar: #fbf7ec;
-  --sidebar-foreground: #101010;
-  --sidebar-accent: #e9e3d4;
-  --sidebar-accent-foreground: #101010;
-  --sidebar-border: #d5ccb8;
-  --sidebar-ring: #101010;
-  --tinta: #101010;
-  --carimbo: #e8b23a;
-  --papel: #f3efe4;
+  --radius: 0.75rem;
+  --background: #f6f6f3;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #f2c230;
+  --secondary-foreground: #141414;
+  --muted: #f1f1ec;
+  --muted-foreground: #6f6f68;
+  --accent: #fdf3d3;
+  --accent-foreground: #141414;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5df;
+  --input: #e2e2dc;
+  --ring: #f2c230;
+  --chart-1: #141414;
+  --chart-2: #f2c230;
+  --chart-3: #8a8a82;
+  --chart-4: #b3261e;
+  --chart-5: #4d4d46;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141414;
+  --sidebar-primary: #141414;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f1ec;
+  --sidebar-accent-foreground: #141414;
+  --sidebar-border: #e5e5df;
+  --sidebar-ring: #f2c230;
+  --tinta: #141414;
+  --carimbo: #f2c230;
+  --papel: #f6f6f3;
 }
 
 .dark {
-  --background: #0d0d0d;
-  --foreground: #ece5d5;
-  --card: #171717;
-  --card-foreground: #ece5d5;
-  --popover: #171717;
-  --popover-foreground: #ece5d5;
-  --primary: #e8b23a;
-  --primary-foreground: #101010;
-  --secondary: #2a2a2a;
-  --secondary-foreground: #ece5d5;
-  --muted: #2a2a2a;
-  --muted-foreground: #a9a293;
-  --accent: #e8b23a;
-  --accent-foreground: #101010;
-  --destructive: #d8a23a;
-  --destructive-foreground: #fff8ee;
-  --border: #333333;
-  --input: #333333;
-  --ring: #e8b23a;
-  --sidebar: #171717;
-  --sidebar-foreground: #ece5d5;
-  --sidebar-accent: #2a2a2a;
-  --sidebar-accent-foreground: #ece5d5;
-  --sidebar-border: #333333;
-  --sidebar-ring: #e8b23a;
-  --tinta: #ece5d5;
-  --carimbo: #e8b23a;
-  --papel: #131c29;
+  --background: #0c0c0c;
+  --foreground: #f4f4ef;
+  --card: #161616;
+  --card-foreground: #f4f4ef;
+  --popover: #161616;
+  --popover-foreground: #f4f4ef;
+  --primary: #f2c230;
+  --primary-foreground: #141414;
+  --secondary: #242424;
+  --secondary-foreground: #f4f4ef;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a39b;
+  --accent: #2a2417;
+  --accent-foreground: #f4f4ef;
+  --destructive: #e0524a;
+  --destructive-foreground: #141414;
+  --border: #262626;
+  --input: #262626;
+  --ring: #f2c230;
+  --sidebar: #161616;
+  --sidebar-foreground: #f4f4ef;
+  --sidebar-accent: #1f1f1f;
+  --sidebar-accent-foreground: #f4f4ef;
+  --sidebar-border: #262626;
+  --sidebar-ring: #f2c230;
+  --tinta: #f4f4ef;
+  --carimbo: #f2c230;
+  --papel: #0c0c0c;
 }
 
 @layer base {
@@ -183,30 +183,25 @@
    --------------------------------------------------------------------------- */
 
 body {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(16, 16, 16, 0.09) 1px, transparent 1.6px);
-  background-size: 18px 18px;
-  font-feature-settings: "ss01" 1;
+  font-feature-settings: "cv11" 1;
+  -webkit-font-smoothing: antialiased;
 }
 
 .ficha {
   background-color: var(--card);
-  border: 2px solid var(--foreground);
-  box-shadow: 6px 6px 0 rgba(16, 16, 16, 0.12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgba(20, 20, 20, 0.04),
+    0 12px 32px -24px rgba(20, 20, 20, 0.35);
 }
 
 .ficha-pautada {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 33px,
-    rgba(16, 16, 16, 0.07) 33px,
-    rgba(16, 16, 16, 0.07) 34px
-  );
+  background-image: none;
 }
 
 .regua-topo {
-  border-top: 6px solid var(--foreground);
+  border-top: 1px solid var(--border);
 }
 
 .regua-fina {
@@ -214,62 +209,57 @@ body {
 }
 
 .rotulo {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0.005em;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--muted-foreground);
 }
 
 .numero-ponto {
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .selo {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border: 2px solid currentColor;
-  padding: 0.12rem 0.45rem;
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transform: rotate(-2.5deg);
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
 }
 
 .selo--pendente {
-  background-color: var(--carimbo);
-  color: #101010;
+  background-color: #fdf3d3;
+  border: 1px solid #f0d68a;
+  color: #6b4e00;
 }
 
 .selo--pago {
-  background-color: #101010;
-  color: #fffdf7;
+  background-color: #141414;
+  border: 1px solid #141414;
+  color: #ffffff;
 }
 
 .perfuracao {
-  background-image: radial-gradient(circle, var(--border) 1.4px, transparent 1.6px);
-  background-size: 14px 14px;
+  background-image: none;
 }
 
 .titulo-industrial {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.92;
+  text-transform: none;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .hachura {
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgba(16, 16, 16, 0.14) 0,
-    rgba(16, 16, 16, 0.14) 6px,
-    transparent 6px,
-    transparent 12px
-  );
+  background-image: none;
 }

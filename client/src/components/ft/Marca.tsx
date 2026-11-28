@@ -1,50 +1,40 @@
-export function Marca({ tamanho = 44 }: { tamanho?: number }) {
+export function Marca({ tamanho = 40 }: { tamanho?: number }) {
   return (
     <svg
       width={tamanho}
       height={tamanho}
-      viewBox="0 0 48 48"
+      viewBox="0 0 40 40"
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="1" y="1" width="46" height="46" fill="#101010" />
-      <rect x="6" y="6" width="36" height="26" fill="#FFFDF7" />
+      <rect x="0" y="0" width="40" height="40" rx="10" fill="#141414" />
       <text
-        x="24"
-        y="26"
+        x="20"
+        y="25.5"
         textAnchor="middle"
-        fontFamily="Archivo Narrow, Archivo, sans-serif"
-        fontWeight="700"
-        fontSize="14"
-        letterSpacing="0.5"
-        fill="#101010"
+        fontFamily="Inter, ui-sans-serif, system-ui, sans-serif"
+        fontWeight="800"
+        fontSize="12.5"
+        letterSpacing="-0.2"
+        fill="#F2C230"
       >
         RCT
       </text>
-      <rect x="6" y="34" width="36" height="8" fill="#E8B23A" />
-      <rect x="9" y="37" width="6" height="2" fill="#101010" />
-      <rect x="18" y="37" width="6" height="2" fill="#101010" />
-      <rect x="27" y="37" width="6" height="2" fill="#101010" />
-      <rect x="36" y="37" width="3" height="2" fill="#101010" />
     </svg>
   );
 }
 
-export function Cabecalho({
-  acao,
-}: {
-  acao?: React.ReactNode;
-}) {
+export function Cabecalho({ acao }: { acao?: React.ReactNode }) {
   return (
-    <header className="border-b-2 border-foreground/85 bg-card/80 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between gap-4">
-        <a href="/" className="flex items-center gap-3 no-underline">
-          <Marca tamanho={38} />
-          <span className="leading-none">
-            <span className="titulo-industrial block text-[17px] tracking-tight text-foreground">
+    <header className="sticky top-0 z-30 border-b border-border bg-card/85 backdrop-blur">
+      <div className="container flex h-[60px] items-center justify-between gap-4">
+        <a href="/" className="flex items-center gap-2.5 no-underline">
+          <Marca tamanho={34} />
+          <span className="leading-tight">
+            <span className="block text-[15px] font-semibold tracking-tight text-foreground">
               RCT Ponto
             </span>
-            <span className="rotulo block pt-1 text-[10px] tracking-[0.2em]">
+            <span className="block text-[11px] text-muted-foreground">
               Folgas trabalhadas
             </span>
           </span>

@@ -86,7 +86,7 @@ function PainelConteudo() {
           <div className="flex items-center gap-3">
             <a
               href="/"
-              className="hidden font-display text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground sm:block"
+              className="hidden text-[13px] font-medium text-muted-foreground hover:text-foreground sm:block"
             >
               Formulário
             </a>
@@ -96,27 +96,29 @@ function PainelConteudo() {
               onClick={() => sair.mutate()}
               disabled={sair.isPending}
             >
-              <LogOut className="h-3.5 w-3.5" /> Sair
+              <LogOut className="h-4 w-4" /> Sair
             </button>
           </div>
         }
       />
 
-      <div className="border-b-2 border-foreground/85 bg-card">
-        <div className="container flex items-center justify-between gap-4 py-4">
+      <div className="border-b border-border bg-card">
+        <div className="container flex items-center justify-between gap-4 py-5">
           <div>
-            <p className="rotulo">Painel do gestor</p>
-            <h1 className="titulo-industrial mt-1 text-2xl sm:text-3xl">
+            <p className="text-[12px] font-medium text-muted-foreground">
+              Painel do gestor
+            </p>
+            <h1 className="mt-0.5 text-[24px] font-bold tracking-tight sm:text-[28px]">
               Controle de FTs
             </h1>
           </div>
           {totais && (
-            <div className="text-right">
-              <p className="rotulo">Em aberto</p>
+            <div className="rounded-xl bg-accent px-3.5 py-2 text-right">
+              <p className="text-[11.5px] font-medium text-[#6b4e00]">Em aberto</p>
               <p
                 className={
-                  "numero-ponto titulo-industrial text-xl sm:text-2xl " +
-                  (totais.pendente > 0 ? "text-[#8A5A00]" : "text-muted-foreground")
+                  "numero-ponto text-[19px] font-bold tracking-tight sm:text-[21px] " +
+                  (totais.pendente > 0 ? "text-[#6b4e00]" : "text-[#8a7a4d]")
                 }
               >
                 {(totais.pendente / 100).toLocaleString("pt-BR", {
@@ -130,7 +132,7 @@ function PainelConteudo() {
       </div>
 
       {sessao.data?.senhaPadrao && (
-        <div className="border-b-2 border-[#E8B23A] bg-[#E8B23A]/20">
+        <div className="border-b border-[#E8B23A] bg-[#E8B23A]/20">
           <div className="container flex flex-wrap items-center gap-x-2 gap-y-1 py-2.5 text-[12.5px]">
             <AlertTriangle className="h-4 w-4 shrink-0 text-[#8A5A00]" />
             <span className="font-semibold">O painel ainda usa a senha inicial.</span>
@@ -139,7 +141,7 @@ function PainelConteudo() {
             </span>
             <button
               type="button"
-              className="ml-auto font-display text-[11px] font-bold uppercase tracking-[0.14em] underline underline-offset-2 hover:text-foreground"
+              className="ml-auto text-[12.5px] font-semibold underline underline-offset-2 hover:text-foreground"
               onClick={() => setAba("ajustes")}
             >
               Trocar agora
@@ -148,8 +150,8 @@ function PainelConteudo() {
         </div>
       )}
 
-      <nav className="border-b-2 border-foreground/15 bg-card">
-        <div className="container flex gap-1 overflow-x-auto">
+      <nav className="border-b border-border bg-card">
+        <div className="container flex gap-1.5 overflow-x-auto py-2">
           {ABAS.map(item => {
             const Icone = item.icone;
             const ativa = aba === item.id;
@@ -159,10 +161,10 @@ function PainelConteudo() {
                 type="button"
                 onClick={() => setAba(item.id)}
                 className={
-                  "flex items-center gap-2 whitespace-nowrap border-b-4 px-3 py-3 font-display text-[11.5px] font-bold uppercase tracking-[0.12em] transition-colors " +
+                  "flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors " +
                   (ativa
-                    ? "border-secondary text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground")
+                    ? "bg-foreground text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground")
                 }
               >
                 <Icone className="h-4 w-4" />

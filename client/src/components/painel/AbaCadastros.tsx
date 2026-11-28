@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Check, MapPin, Pencil, Plus, Trash2, UserRound, X } from "lucide-react";
 import { toast } from "sonner";
 import {
-  botaoCarimbo,
+  botaoPrimario,
   botaoSecundario,
   campoCompacto,
 } from "@/components/ft/estilos";
@@ -78,9 +78,9 @@ function SecaoPostos({
 
   return (
     <section className="ficha">
-      <div className="flex items-center gap-2 border-b-2 border-foreground/15 px-4 py-3">
+      <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <MapPin className="h-4 w-4" />
-        <h2 className="font-display text-[13px] font-bold uppercase tracking-[0.14em]">
+        <h2 className="text-[13px] font-bold ">
           Postos de trabalho
         </h2>
         <span className="ml-auto text-[11px] text-muted-foreground">
@@ -89,7 +89,7 @@ function SecaoPostos({
       </div>
 
       <form
-        className="grid gap-2 border-b-2 border-dashed border-foreground/20 bg-muted/30 p-4 sm:grid-cols-[1.1fr_1fr_auto]"
+        className="grid gap-2 border-b border-border bg-muted/40 p-4 sm:grid-cols-[1.1fr_1fr_auto]"
         onSubmit={evento => {
           evento.preventDefault();
           if (novo.nome.trim().length < 2) {
@@ -116,7 +116,7 @@ function SecaoPostos({
             setNovo(atual => ({ ...atual, endereco: evento.target.value }))
           }
         />
-        <button type="submit" className={botaoCarimbo} disabled={criar.isPending}>
+        <button type="submit" className={botaoPrimario} disabled={criar.isPending}>
           <Plus className="h-3.5 w-3.5" /> Adicionar
         </button>
       </form>
@@ -144,7 +144,7 @@ function SecaoPostos({
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    className={botaoCarimbo}
+                    className={botaoPrimario}
                     disabled={atualizar.isPending}
                     onClick={() =>
                       atualizar.mutate({
@@ -207,14 +207,14 @@ function SecaoPostos({
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      className="border-2 border-destructive px-1.5 py-1 text-[10px] font-bold uppercase text-destructive"
+                      className="border border-destructive px-1.5 py-1 text-[10px] font-bold text-destructive"
                       onClick={() => excluir.mutate({ id: posto.id })}
                     >
                       Excluir
                     </button>
                     <button
                       type="button"
-                      className="px-1 text-[10px] uppercase text-muted-foreground"
+                      className="px-1 text-[10px] text-muted-foreground"
                       onClick={() => setConfirmando(null)}
                     >
                       Não
@@ -240,7 +240,7 @@ function SecaoPostos({
           </li>
         )}
       </ul>
-      <p className="border-t-2 border-foreground/15 px-4 py-2.5 text-[11px] text-muted-foreground">
+      <p className="border-t border-border px-4 py-2.5 text-[11px] text-muted-foreground">
         Postos ativos aparecem no formulário do colaborador. Inativar mantém o
         histórico dos lançamentos.
       </p>
@@ -299,9 +299,9 @@ function SecaoColaboradores({
 
   return (
     <section className="ficha">
-      <div className="flex items-center gap-2 border-b-2 border-foreground/15 px-4 py-3">
+      <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <UserRound className="h-4 w-4" />
-        <h2 className="font-display text-[13px] font-bold uppercase tracking-[0.14em]">
+        <h2 className="text-[13px] font-bold ">
           Colaboradores e freelancers
         </h2>
         <span className="ml-auto text-[11px] text-muted-foreground">
@@ -310,7 +310,7 @@ function SecaoColaboradores({
       </div>
 
       <form
-        className="grid gap-2 border-b-2 border-dashed border-foreground/20 bg-muted/30 p-4 sm:grid-cols-2"
+        className="grid gap-2 border-b border-border bg-muted/40 p-4 sm:grid-cols-2"
         onSubmit={evento => {
           evento.preventDefault();
           if (novo.nome.trim().length < 3) {
@@ -361,7 +361,7 @@ function SecaoColaboradores({
             setNovo(atual => ({ ...atual, valorHora: evento.target.value }))
           }
         />
-        <button type="submit" className={botaoCarimbo} disabled={criar.isPending}>
+        <button type="submit" className={botaoPrimario} disabled={criar.isPending}>
           <Plus className="h-3.5 w-3.5" /> Adicionar
         </button>
       </form>
@@ -413,7 +413,7 @@ function SecaoColaboradores({
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    className={botaoCarimbo}
+                    className={botaoPrimario}
                     disabled={atualizar.isPending}
                     onClick={() =>
                       atualizar.mutate({
@@ -483,14 +483,14 @@ function SecaoColaboradores({
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      className="border-2 border-destructive px-1.5 py-1 text-[10px] font-bold uppercase text-destructive"
+                      className="border border-destructive px-1.5 py-1 text-[10px] font-bold text-destructive"
                       onClick={() => excluir.mutate({ id: pessoa.id })}
                     >
                       Excluir
                     </button>
                     <button
                       type="button"
-                      className="px-1 text-[10px] uppercase text-muted-foreground"
+                      className="px-1 text-[10px] text-muted-foreground"
                       onClick={() => setConfirmando(null)}
                     >
                       Não
@@ -516,7 +516,7 @@ function SecaoColaboradores({
           </li>
         )}
       </ul>
-      <p className="border-t-2 border-foreground/15 px-4 py-2.5 text-[11px] text-muted-foreground">
+      <p className="border-t border-border px-4 py-2.5 text-[11px] text-muted-foreground">
         O valor/hora padrão preenche automaticamente o cálculo ao lançar a FT. Você
         ainda pode ajustar caso a caso no painel.
       </p>

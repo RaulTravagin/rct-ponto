@@ -11,11 +11,7 @@ import {
 import { Cabecalho } from "@/components/ft/Marca";
 import { botaoPrimario, campoBase } from "@/components/ft/estilos";
 import { trpc } from "@/lib/trpc";
-import {
-  calcularMinutos,
-  dataParaInput,
-  formatarHoras,
-} from "@shared/ft";
+import { calcularMinutos, dataParaInput, formatarHoras } from "@shared/ft";
 
 type Resultado = {
   id: number;
@@ -28,6 +24,8 @@ const normalizar = (valor: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .toLowerCase();
+
+const rotuloCampo = "mb-1.5 block text-[13px] font-medium text-foreground";
 
 export default function Home() {
   const opcoes = trpc.publico.opcoes.useQuery();
@@ -122,94 +120,96 @@ export default function Home() {
     }
   }
 
+  const dataBR = data.split("-").reverse().join("/");
+
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <Cabecalho />
 
-      <main className="container pb-16 pt-8 sm:pt-12">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+      <main className="container flex-1 py-8 sm:py-12">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
           <section>
-            <p className="rotulo mb-3 flex items-center gap-2">
-              <span className="inline-block h-2 w-8 bg-secondary" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-[12px] font-medium text-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
               Lançamento do colaborador
-            </p>
-            <h1 className="titulo-industrial text-[42px] leading-[0.9] sm:text-[58px]">
-              Bata o ponto
-              <br />
-              da sua <span className="relative inline-block">FT</span>
-              <span className="ml-1 inline-block h-3 w-3 bg-secondary align-baseline" />
+            </span>
+
+            <h1 className="mt-4 text-[30px] font-bold leading-[1.12] tracking-tight sm:text-[38px]">
+              Registre sua FT
+              <br className="hidden sm:block" /> ou diária de freelancer
             </h1>
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              Registre a folga trabalhada ou a diária de freelancer em menos de um
-              minuto. Informe o posto, o dia e os horários — as horas são calculadas
-              na hora.
+            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+              Leva menos de um minuto. Informe o posto, o dia e os horários — o total
+              de horas aparece na hora.
             </p>
 
             {resultado ? (
-              <div className="ficha mt-8 overflow-hidden">
-                <div className="hachura h-2 w-full" />
-                <div className="p-6 sm:p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="rotulo">Comprovante de lançamento</p>
-                      <h2 className="titulo-industrial mt-2 text-3xl">
-                        Registrado
-                      </h2>
-                    </div>
-                    <span className="selo selo--pago">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Nº {resultado.id}
-                    </span>
-                  </div>
-
-                  <dl className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                    <Linha rotulo="Colaborador" valor={nome} />
-                    <Linha
-                      rotulo="Tipo"
-                      valor={tipo === "ft" ? "FT (folga trabalhada)" : "Freelancer"}
-                    />
-                    <Linha rotulo="Posto" valor={nomePosto} />
-                    <Linha rotulo="Data" valor={data.split("-").reverse().join("/")} />
-                    <Linha rotulo="Chegada" valor={entrada} />
-                    <Linha rotulo="Saída" valor={saida} />
-                  </dl>
-
-                  <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t-2 border-dashed border-foreground/25 pt-5">
-                    <div>
-                      <p className="rotulo">Horas trabalhadas</p>
-                      <p className="numero-ponto titulo-industrial text-4xl">
-                        {formatarHoras(resultado.minutosTrabalhados)}
-                      </p>
-                    </div>
-                    <p className="max-w-[240px] text-right text-[11.5px] leading-relaxed text-muted-foreground">
-                      O valor é calculado pelo gestor conforme o seu cadastro.
+              <div className="ficha mt-7 p-5 sm:p-7">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary">
+                    <CheckCircle2 className="h-5 w-5 text-secondary-foreground" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-[18px] font-semibold tracking-tight">
+                      Lançamento registrado
+                    </h2>
+                    <p className="mt-0.5 text-[13px] text-muted-foreground">
+                      Comprovante nº {resultado.id}
                     </p>
                   </div>
-
-                  <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
-                    O gestor recebeu o aviso e vai conferir o lançamento.
-                    O pagamento aparece como <strong>pendente</strong> até ser
-                    marcado como pago.
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <button type="button" onClick={limpar} className={botaoPrimario}>
-                      Lançar outra FT
-                    </button>
-                  </div>
+                  <span className="selo selo--pendente">Pendente</span>
                 </div>
+
+                <dl className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                  <Linha rotulo="Colaborador" valor={nome} />
+                  <Linha
+                    rotulo="Tipo"
+                    valor={tipo === "ft" ? "FT (folga trabalhada)" : "Freelancer"}
+                  />
+                  <Linha rotulo="Posto" valor={nomePosto} />
+                  <Linha rotulo="Data" valor={dataBR} />
+                  <Linha rotulo="Chegada" valor={entrada} />
+                  <Linha rotulo="Saída" valor={saida} />
+                </dl>
+
+                <div className="mt-6 flex items-end justify-between gap-4 rounded-xl bg-muted/70 px-4 py-3">
+                  <div>
+                    <p className="text-[12px] font-medium text-muted-foreground">
+                      Horas trabalhadas
+                    </p>
+                    <p className="numero-ponto mt-0.5 text-[30px] font-bold leading-none tracking-tight">
+                      {formatarHoras(resultado.minutosTrabalhados)}
+                    </p>
+                  </div>
+                  <p className="max-w-[210px] text-right text-[11.5px] leading-relaxed text-muted-foreground">
+                    O valor é calculado pelo gestor conforme o seu cadastro.
+                  </p>
+                </div>
+
+                <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+                  O gestor recebeu o aviso e vai conferir o lançamento. O pagamento
+                  aparece como <strong className="font-semibold text-foreground">pendente</strong>{" "}
+                  até ser marcado como pago.
+                </p>
+
+                <button type="button" onClick={limpar} className={botaoPrimario + " mt-5 w-full sm:w-auto"}>
+                  Lançar outra FT
+                </button>
               </div>
             ) : (
-              <form onSubmit={enviar} className="ficha mt-8 overflow-hidden">
-                <div className="flex items-center justify-between border-b-2 border-foreground bg-muted/60 px-5 py-3">
-                  <span className="rotulo !text-foreground">Ficha de lançamento</span>
-                  <span className="numero-ponto text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    {data.split("-").reverse().join("/")}
+              <form onSubmit={enviar} className="ficha mt-7 p-5 sm:p-6">
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <h2 className="text-[16px] font-semibold tracking-tight">
+                    Dados do lançamento
+                  </h2>
+                  <span className="rounded-md bg-muted px-2 py-1 text-[12px] font-medium text-muted-foreground">
+                    {dataBR}
                   </span>
                 </div>
 
-                <div className="space-y-5 p-5 sm:p-7">
+                <div className="space-y-4">
                   <div>
-                    <label htmlFor="nome" className="rotulo mb-1.5 block">
+                    <label htmlFor="nome" className={rotuloCampo}>
                       Seu nome
                     </label>
                     <input
@@ -227,32 +227,31 @@ export default function Home() {
                       ))}
                     </datalist>
                     {colaborador && (
-                      <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#2F6B4F]">
+                      <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#2f6b4f]">
                         <CheckCircle2 className="h-3.5 w-3.5" />
-                        Cadastro encontrado ({colaborador.tipo === "freelancer" ? "freelancer" : "colaborador"})
+                        Cadastro encontrado (
+                        {colaborador.tipo === "freelancer" ? "freelancer" : "colaborador"})
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <span className="rotulo mb-1.5 block">Tipo de lançamento</span>
+                    <span className={rotuloCampo}>Tipo de lançamento</span>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setTipo("ft")}
                         className={
-                          "border-2 px-3 py-3 text-left transition-colors " +
+                          "rounded-xl border px-3 py-2.5 text-left transition-colors " +
                           (tipo === "ft"
-                            ? "border-foreground bg-primary text-primary-foreground"
-                            : "border-foreground/20 bg-card hover:border-foreground/50")
+                            ? "border-foreground bg-foreground text-primary-foreground"
+                            : "border-border bg-card hover:bg-muted")
                         }
                       >
-                        <span className="font-display block text-[13px] font-bold uppercase tracking-[0.1em]">
-                          FT
-                        </span>
+                        <span className="block text-[13.5px] font-semibold">FT</span>
                         <span
                           className={
-                            "mt-0.5 block text-[11px] " +
+                            "mt-0.5 block text-[11.5px] " +
                             (tipo === "ft" ? "text-primary-foreground/70" : "text-muted-foreground")
                           }
                         >
@@ -263,18 +262,16 @@ export default function Home() {
                         type="button"
                         onClick={() => setTipo("freelancer")}
                         className={
-                          "border-2 px-3 py-3 text-left transition-colors " +
+                          "rounded-xl border px-3 py-2.5 text-left transition-colors " +
                           (tipo === "freelancer"
-                            ? "border-foreground bg-primary text-primary-foreground"
-                            : "border-foreground/20 bg-card hover:border-foreground/50")
+                            ? "border-foreground bg-foreground text-primary-foreground"
+                            : "border-border bg-card hover:bg-muted")
                         }
                       >
-                        <span className="font-display block text-[13px] font-bold uppercase tracking-[0.1em]">
-                          Freelancer
-                        </span>
+                        <span className="block text-[13.5px] font-semibold">Freelancer</span>
                         <span
                           className={
-                            "mt-0.5 block text-[11px] " +
+                            "mt-0.5 block text-[11.5px] " +
                             (tipo === "freelancer"
                               ? "text-primary-foreground/70"
                               : "text-muted-foreground")
@@ -287,7 +284,7 @@ export default function Home() {
                   </div>
 
                   <div>
-                    <label htmlFor="posto" className="rotulo mb-1.5 block">
+                    <label htmlFor="posto" className={rotuloCampo}>
                       Posto em que trabalhou
                     </label>
                     <select
@@ -316,7 +313,7 @@ export default function Home() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="data" className="rotulo mb-1.5 block">
+                      <label htmlFor="data" className={rotuloCampo}>
                         Data
                       </label>
                       <input
@@ -328,7 +325,7 @@ export default function Home() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="intervalo" className="rotulo mb-1.5 block">
+                      <label htmlFor="intervalo" className={rotuloCampo}>
                         Intervalo (min)
                       </label>
                       <input
@@ -347,35 +344,44 @@ export default function Home() {
 
                   <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
                     <div>
-                      <label htmlFor="entrada" className="rotulo mb-1.5 block">
+                      <label htmlFor="entrada" className={rotuloCampo}>
                         Chegada
                       </label>
                       <input
                         id="entrada"
                         type="time"
-                        className={campoBase + " numero-ponto text-lg"}
+                        className={campoBase + " numero-ponto text-base"}
                         value={entrada}
                         onChange={evento => setEntrada(evento.target.value)}
                       />
                     </div>
-                    <ArrowRight className="mb-3.5 h-5 w-5 text-muted-foreground" />
+                    <ArrowRight className="mb-3 h-4 w-4 text-muted-foreground" />
                     <div>
-                      <label htmlFor="saida" className="rotulo mb-1.5 block">
+                      <label htmlFor="saida" className={rotuloCampo}>
                         Saída
                       </label>
                       <input
                         id="saida"
                         type="time"
-                        className={campoBase + " numero-ponto text-lg"}
+                        className={campoBase + " numero-ponto text-base"}
                         value={saida}
                         onChange={evento => setSaida(evento.target.value)}
                       />
                     </div>
                   </div>
 
+                  <div className="flex items-center justify-between rounded-lg bg-muted px-3 py-2 lg:hidden">
+                    <span className="text-[12.5px] text-muted-foreground">
+                      Horas trabalhadas
+                    </span>
+                    <span className="numero-ponto text-[15px] font-semibold">
+                      {minutos > 0 ? formatarHoras(minutos) : "0h00"}
+                    </span>
+                  </div>
+
                   <div>
-                    <label htmlFor="observacao" className="rotulo mb-1.5 block">
-                      Observação (opcional)
+                    <label htmlFor="observacao" className={rotuloCampo}>
+                      Observação <span className="font-normal text-muted-foreground">(opcional)</span>
                     </label>
                     <textarea
                       id="observacao"
@@ -388,7 +394,7 @@ export default function Home() {
                   </div>
 
                   {erro && (
-                    <div className="flex items-start gap-2 border-2 border-destructive/60 bg-destructive/10 px-3 py-2.5 text-[13px] font-medium text-destructive">
+                    <div className="flex items-start gap-2 rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-[13px] font-medium text-destructive">
                       <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{erro}</span>
                     </div>
@@ -397,12 +403,12 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={criar.isPending}
-                    className={botaoPrimario + " w-full py-4 text-sm"}
+                    className={botaoPrimario + " h-12 w-full text-[15px]"}
                   >
                     {criar.isPending ? "Registrando…" : "Registrar lançamento"}
                     {!criar.isPending && <ArrowRight className="h-4 w-4" />}
                   </button>
-                  <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+                  <p className="text-center text-[11.5px] leading-relaxed text-muted-foreground">
                     Confira os horários antes de enviar. Depois do envio, só o gestor
                     pode corrigir os valores.
                   </p>
@@ -411,71 +417,57 @@ export default function Home() {
             )}
           </section>
 
-          <aside className="lg:pt-16">
-            <div className="ficha sticky top-6 overflow-hidden">
-              <div className="perfuracao h-5 w-full border-b-2 border-foreground/20" />
-              <div className="border-b-2 border-foreground bg-primary px-5 py-4 text-primary-foreground">
-                <p className="font-display text-[11px] font-bold uppercase tracking-[0.2em] opacity-70">
-                  Cartão de ponto
+          <aside className="lg:pt-1">
+            <div className="ficha sticky top-[76px] hidden overflow-hidden lg:block">
+              <div className="border-b border-border px-5 py-4">
+                <p className="text-[12px] font-medium text-muted-foreground">
+                  Resumo do lançamento
                 </p>
-                <p className="numero-ponto mt-1 text-2xl font-semibold">
-                  {data.split("-").reverse().join("/")}
-                </p>
+                <p className="numero-ponto mt-1 text-[15px] font-semibold">{dataBR}</p>
               </div>
 
-              <div className="space-y-4 p-5">
-                <div className="flex items-start gap-3">
-                  <User className="mt-0.5 h-4 w-4 text-muted-foreground" />
-                  <div className="min-w-0">
-                    <p className="rotulo">Colaborador</p>
-                    <p className="truncate text-[15px] font-semibold">
-                      {nome.trim() || "—"}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 text-muted-foreground" />
-                  <div className="min-w-0">
-                    <p className="rotulo">Posto</p>
-                    <p className="truncate text-[15px] font-semibold">
-                      {nomePosto || "—"}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Clock3 className="mt-0.5 h-4 w-4 text-muted-foreground" />
-                  <div>
-                    <p className="rotulo">Jornada</p>
-                    <p className="numero-ponto text-[15px] font-semibold">
-                      {entrada || "--:--"} <span className="text-muted-foreground">→</span>{" "}
-                      {saida || "--:--"}
-                    </p>
-                  </div>
-                </div>
+              <div className="space-y-3.5 p-5">
+                <ResumoLinha
+                  icone={<User className="h-4 w-4" />}
+                  rotulo="Colaborador"
+                  valor={nome.trim() || "—"}
+                />
+                <ResumoLinha
+                  icone={<MapPin className="h-4 w-4" />}
+                  rotulo="Posto"
+                  valor={nomePosto || "—"}
+                />
+                <ResumoLinha
+                  icone={<Clock3 className="h-4 w-4" />}
+                  rotulo="Jornada"
+                  valor={`${entrada || "--:--"} → ${saida || "--:--"}`}
+                />
+              </div>
 
-                <div className="border-t-2 border-dashed border-foreground/25 pt-4">
-                  <p className="rotulo">Horas trabalhadas</p>
-                  <p className="numero-ponto titulo-industrial mt-1 text-[46px] leading-none">
-                    <span className={minutos > 0 ? "" : "text-muted-foreground/35"}>{minutos > 0 ? formatarHoras(minutos) : "0h00"}</span>
+              <div className="border-t border-border bg-muted/60 px-5 py-4">
+                <p className="text-[12px] font-medium text-muted-foreground">
+                  Horas trabalhadas
+                </p>
+                <p className="numero-ponto mt-1 text-[38px] font-bold leading-none tracking-tight">
+                  <span className={minutos > 0 ? "" : "text-muted-foreground/30"}>
+                    {minutos > 0 ? formatarHoras(minutos) : "0h00"}
+                  </span>
+                </p>
+                {Number(intervalo) > 0 && (
+                  <p className="mt-1 text-[11.5px] text-muted-foreground">
+                    descontando {intervalo} min de intervalo
                   </p>
-                  {Number(intervalo) > 0 && (
-                    <p className="mt-1 text-[11px] text-muted-foreground">
-                      já descontando {intervalo} min de intervalo
-                    </p>
-                  )}
-                </div>
+                )}
               </div>
-
-              <div className="hachura h-2 w-full" />
             </div>
 
-            <div className="mt-6 space-y-4 border-l-4 border-secondary pl-4">
-              <Passo numero="1" titulo="Preencha a ficha">
+            <div className="mt-6 space-y-4">
+              <Passo numero="1" titulo="Preencha os dados">
                 Nome, posto, data e horários. Se você já tem cadastro, o valor da hora
                 entra automaticamente.
               </Passo>
               <Passo numero="2" titulo="Confira as horas">
-                O cálculo aparece no cartão ao lado, já descontando o intervalo.
+                O total aparece no resumo ao lado, já descontando o intervalo.
               </Passo>
               <Passo numero="3" titulo="Aguarde a conferência">
                 O gestor recebe o aviso na hora e libera o pagamento.
@@ -485,13 +477,12 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="border-t-2 border-foreground/80 bg-card">
-        <div className="container flex flex-col gap-2 py-6 text-[12px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <footer className="border-t border-border bg-card">
+        <div className="container flex flex-col gap-1 py-5 text-[12px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2">
             <CalendarDays className="h-3.5 w-3.5" />
             RCT Ponto — controle interno de folgas trabalhadas e freelancers
           </p>
-
         </div>
       </footer>
     </div>
@@ -501,8 +492,28 @@ export default function Home() {
 function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div>
-      <dt className="rotulo">{rotulo}</dt>
-      <dd className="mt-0.5 truncate text-[15px] font-semibold">{valor || "—"}</dd>
+      <dt className="text-[12px] font-medium text-muted-foreground">{rotulo}</dt>
+      <dd className="mt-0.5 truncate text-[14.5px] font-medium">{valor || "—"}</dd>
+    </div>
+  );
+}
+
+function ResumoLinha({
+  icone,
+  rotulo,
+  valor,
+}: {
+  icone: React.ReactNode;
+  rotulo: string;
+  valor: string;
+}) {
+  return (
+    <div className="flex items-start gap-2.5">
+      <span className="mt-0.5 text-muted-foreground">{icone}</span>
+      <div className="min-w-0">
+        <p className="text-[11.5px] text-muted-foreground">{rotulo}</p>
+        <p className="truncate text-[14px] font-medium">{valor}</p>
+      </div>
     </div>
   );
 }
@@ -518,13 +529,11 @@ function Passo({
 }) {
   return (
     <div className="flex gap-3">
-      <span className="numero-ponto flex h-6 w-6 shrink-0 items-center justify-center border-2 border-foreground text-[11px] font-bold">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-[12px] font-semibold text-secondary-foreground">
         {numero}
       </span>
       <div>
-        <p className="font-display text-[12px] font-bold uppercase tracking-[0.12em]">
-          {titulo}
-        </p>
+        <p className="text-[13.5px] font-semibold">{titulo}</p>
         <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted-foreground">
           {children}
         </p>

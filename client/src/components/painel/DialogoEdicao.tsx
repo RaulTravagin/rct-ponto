@@ -117,7 +117,7 @@ export function DialogoEdicao({
 
   return (
     <Dialog open={aberto} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] overflow-y-auto rounded-none border-2 border-foreground p-0 sm:max-w-2xl">
+      <DialogContent className="max-h-[92vh] overflow-y-auto rounded-lg border border-border p-0 sm:max-w-2xl">
         <div className="hachura h-2 w-full" />
         <div className="p-6">
           <DialogHeader>
@@ -335,7 +335,7 @@ export function DialogoEdicao({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-foreground/25 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/50 px-4 py-3">
               <div>
                 <p className="rotulo">Horas calculadas</p>
                 <p className="numero-ponto titulo-industrial text-2xl">
@@ -385,7 +385,7 @@ export function DialogoEdicao({
             </div>
 
             {erro && (
-              <p className="border-2 border-destructive/60 bg-destructive/10 px-3 py-2 text-[13px] font-medium text-destructive">
+              <p className="border border-destructive/60 bg-destructive/10 px-3 py-2 text-[13px] font-medium text-destructive">
                 {erro}
               </p>
             )}

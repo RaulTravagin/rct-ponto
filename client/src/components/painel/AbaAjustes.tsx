@@ -23,9 +23,9 @@ export function AbaAjustes() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="ficha">
-        <div className="flex items-center gap-2 border-b-2 border-foreground/15 px-4 py-3">
+        <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <KeyRound className="h-4 w-4" />
-          <h2 className="font-display text-[13px] font-bold uppercase tracking-[0.14em]">
+          <h2 className="text-[13px] font-bold ">
             Senha do painel
           </h2>
         </div>
@@ -87,7 +87,7 @@ export function AbaAjustes() {
           </div>
 
           {erro && (
-            <p className="border-2 border-destructive/60 bg-destructive/10 px-3 py-2 text-[12.5px] font-medium text-destructive">
+            <p className="border border-destructive/60 bg-destructive/10 px-3 py-2 text-[12.5px] font-medium text-destructive">
               {erro}
             </p>
           )}
@@ -105,15 +105,15 @@ export function AbaAjustes() {
       </section>
 
       <section className="ficha">
-        <div className="flex items-center gap-2 border-b-2 border-foreground/15 px-4 py-3">
+        <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <BellRing className="h-4 w-4" />
-          <h2 className="font-display text-[13px] font-bold uppercase tracking-[0.14em]">
+          <h2 className="text-[13px] font-bold ">
             Como o sistema funciona
           </h2>
         </div>
         <div className="space-y-4 p-4 text-[13px] leading-relaxed text-muted-foreground">
           <div>
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-foreground">
+            <p className="text-[11px] font-bold text-foreground">
               Link do colaborador
             </p>
             <p className="mt-0.5">
@@ -122,7 +122,7 @@ export function AbaAjustes() {
             </p>
           </div>
           <div>
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-foreground">
+            <p className="text-[11px] font-bold text-foreground">
               Aviso de novo lançamento
             </p>
             <p className="mt-0.5">
@@ -131,7 +131,7 @@ export function AbaAjustes() {
             </p>
           </div>
           <div>
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-foreground">
+            <p className="text-[11px] font-bold text-foreground">
               Conferência e pagamento
             </p>
             <p className="mt-0.5">
@@ -141,7 +141,7 @@ export function AbaAjustes() {
             </p>
           </div>
           <div>
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-foreground">
+            <p className="text-[11px] font-bold text-foreground">
               Exportação
             </p>
             <p className="mt-0.5">

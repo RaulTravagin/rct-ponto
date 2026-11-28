@@ -178,16 +178,16 @@ export function AbaLancamentos({
   return (
     <div className="space-y-6">
       <section className="ficha">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-foreground/15 px-4 py-2.5">
-          <span className="rotulo !text-foreground">Filtros</span>
-          <span className="numero-ponto text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5">
+          <span className="text-[13px] font-semibold text-foreground">Filtros</span>
+          <span className="numero-ponto text-[11px] font-semibold text-muted-foreground">
             {periodoAtivo}
           </span>
         </div>
 
         <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="rotulo mb-1 block" htmlFor="f-inicio">
+            <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-inicio">
               De
             </label>
             <input
@@ -201,7 +201,7 @@ export function AbaLancamentos({
             />
           </div>
           <div>
-            <label className="rotulo mb-1 block" htmlFor="f-fim">
+            <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-fim">
               Até
             </label>
             <input
@@ -215,7 +215,7 @@ export function AbaLancamentos({
             />
           </div>
           <div>
-            <label className="rotulo mb-1 block" htmlFor="f-posto">
+            <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-posto">
               Posto
             </label>
             <select
@@ -238,7 +238,7 @@ export function AbaLancamentos({
             </select>
           </div>
           <div>
-            <label className="rotulo mb-1 block" htmlFor="f-colaborador">
+            <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-colaborador">
               Colaborador
             </label>
             <select
@@ -263,7 +263,7 @@ export function AbaLancamentos({
             </select>
           </div>
           <div>
-            <label className="rotulo mb-1 block" htmlFor="f-tipo">
+            <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-tipo">
               Tipo
             </label>
             <select
@@ -283,7 +283,7 @@ export function AbaLancamentos({
             </select>
           </div>
           <div>
-            <label className="rotulo mb-1 block" htmlFor="f-status">
+            <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-status">
               Pagamento
             </label>
             <select
@@ -303,7 +303,7 @@ export function AbaLancamentos({
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="rotulo mb-1 block" htmlFor="f-busca">
+            <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-busca">
               Buscar
             </label>
             <div className="relative">
@@ -321,7 +321,7 @@ export function AbaLancamentos({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-t-2 border-dashed border-foreground/20 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2 border-t border-border px-4 py-3">
           <span className="rotulo mr-1">Atalhos</span>
           <button
             type="button"
@@ -356,7 +356,7 @@ export function AbaLancamentos({
           {temFiltro && (
             <button
               type="button"
-              className={botaoSecundario + " ml-auto border-destructive/50 text-destructive"}
+              className={botaoSecundario + " ml-auto"}
               onClick={() => setFiltros({})}
             >
               <FilterX className="h-3.5 w-3.5" /> Limpar tudo
@@ -383,9 +383,9 @@ export function AbaLancamentos({
       </section>
 
       <section className="ficha">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-foreground/15 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
           <div className="flex items-center gap-3">
-            <span className="rotulo !text-foreground">
+            <span className="text-[13px] font-semibold text-foreground">
               {carregando ? "Carregando…" : `${lancamentos.length} lançamento(s)`}
             </span>
             {totais.pago > 0 && (
@@ -400,8 +400,8 @@ export function AbaLancamentos({
         </div>
 
         {selecionados.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 border-b-2 border-foreground/15 bg-secondary/25 px-4 py-2.5">
-            <span className="font-display text-[12px] font-bold uppercase tracking-[0.1em]">
+          <div className="flex flex-wrap items-center gap-2 border-b border-border bg-accent px-4 py-2.5">
+            <span className="text-[12.5px] font-semibold text-[#6b4e00]">
               {selecionadosVisiveis.length} selecionado(s)
             </span>
             <div className="ml-auto flex flex-wrap gap-2">
@@ -435,12 +435,12 @@ export function AbaLancamentos({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px] border-collapse text-left">
             <thead>
-              <tr className="border-b-2 border-foreground/25 bg-muted/50">
+              <tr className="border-b border-border bg-muted/50">
                 <th className="w-9 px-3 py-2">
                   <input
                     type="checkbox"
                     aria-label="Selecionar todos"
-                    className="h-4 w-4 accent-[#101010]"
+                    className="h-4 w-4 rounded accent-[#141414]"
                     checked={todosSelecionados}
                     onChange={alternarTodos}
                   />
@@ -450,7 +450,7 @@ export function AbaLancamentos({
                     <th
                       key={titulo + indice}
                       className={
-                        "rotulo whitespace-nowrap px-3 py-2 !text-[10px] " +
+                        "whitespace-nowrap px-3 py-2.5 text-[11.5px] font-semibold text-muted-foreground " +
                         (indice >= 5 && indice <= 6 ? "text-right" : "")
                       }
                     >
@@ -465,15 +465,15 @@ export function AbaLancamentos({
                 <tr
                   key={item.id}
                   className={
-                    "border-b border-border/80 align-top transition-colors hover:bg-muted/40 " +
-                    (selecionados.includes(item.id) ? "bg-secondary/15" : "")
+                    "border-b border-border/70 align-top transition-colors last:border-0 hover:bg-muted/40 " +
+                    (selecionados.includes(item.id) ? "bg-accent/60" : "")
                   }
                 >
                   <td className="px-3 py-2.5">
                     <input
                       type="checkbox"
                       aria-label={`Selecionar ${item.colaboradorNome}`}
-                      className="h-4 w-4 accent-[#101010]"
+                      className="h-4 w-4 rounded accent-[#141414]"
                       checked={selecionados.includes(item.id)}
                       onChange={() => alternar(item.id)}
                     />
@@ -485,7 +485,7 @@ export function AbaLancamentos({
                     <p className="text-[13.5px] font-semibold leading-tight">
                       {item.colaboradorNome}
                     </p>
-                    <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                    <p className="text-[11px] tracking-wide text-muted-foreground">
                       {item.tipo === "ft" ? "FT" : "Freelancer"}
                     </p>
                   </td>
@@ -526,14 +526,14 @@ export function AbaLancamentos({
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
-                          className="border-2 border-destructive px-1.5 py-1 text-[10px] font-bold uppercase text-destructive"
+                          className="border border-destructive px-1.5 py-1 text-[10px] font-bold text-destructive"
                           onClick={() => excluir.mutate({ id: item.id })}
                         >
                           Excluir
                         </button>
                         <button
                           type="button"
-                          className="px-1 text-[10px] uppercase text-muted-foreground"
+                          className="px-1 text-[10px] text-muted-foreground"
                           onClick={() => setConfirmando(null)}
                         >
                           Não
@@ -566,7 +566,7 @@ export function AbaLancamentos({
               {lancamentos.length === 0 && (
                 <tr>
                   <td colSpan={10} className="px-4 py-12 text-center">
-                    <p className="font-display text-[13px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                    <p className="text-[13px] font-bold text-muted-foreground">
                       {filtroEspecifico ? "Nenhum lançamento com esses filtros" : "Nenhum lançamento no período"}
                     </p>
                     <p className="mx-auto mt-1 max-w-md text-[12.5px] text-muted-foreground">
@@ -588,12 +588,12 @@ export function AbaLancamentos({
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-foreground/20 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3">
           <p className="text-[11.5px] text-muted-foreground">
             {ROTULOS_TIPO.ft} e diárias de freelancer. Clique em{" "}
             <Pencil className="inline h-3 w-3" /> para corrigir valores.
           </p>
-          <p className="numero-ponto text-[12px] font-bold uppercase tracking-[0.1em]">
+          <p className="numero-ponto text-[12px] font-bold ">
             Total: {formatarMoeda(totais.valor)}
           </p>
         </div>
@@ -631,16 +631,16 @@ function CartaoTotal({
   return (
     <div
       className={
-        "border-2 border-foreground/20 bg-card px-4 py-3 " +
-        (destaque ? "border-foreground bg-primary text-primary-foreground" : "")
+        "ficha px-4 py-3.5 " +
+        (destaque ? "!bg-primary text-primary-foreground" : "")
       }
     >
-      <p className={"rotulo " + (destaque ? "!text-primary-foreground/60" : "")}>
+      <p className={"text-[12px] font-medium " + (destaque ? "text-primary-foreground/60" : "text-muted-foreground")}>
         {rotulo}
       </p>
       <p
         className={
-          "numero-ponto titulo-industrial mt-1 text-2xl leading-none " +
+          "numero-ponto mt-1 text-[22px] font-bold leading-none tracking-tight " +
           (alerta ? "text-[#8A5A00]" : "")
         }
       >
@@ -649,7 +649,7 @@ function CartaoTotal({
       {nota && (
         <p
           className={
-            "mt-1 text-[10.5px] uppercase tracking-wide " +
+            "mt-1 text-[10.5px] tracking-wide " +
             (destaque ? "text-primary-foreground/60" : "text-muted-foreground")
           }
         >
