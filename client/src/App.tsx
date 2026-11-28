@@ -11,7 +11,7 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
-      <Route path={"/painel"} component={Painel} />
+      <Route path={"/rct-gestao-3016"} component={Painel} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

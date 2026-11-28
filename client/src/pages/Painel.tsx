@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, BarChart3, ClipboardList, LogOut, Settings2, Users } from "lucide-react";
 import { Cabecalho } from "@/components/ft/Marca";
 import { AbaLancamentos } from "@/components/painel/AbaLancamentos";
@@ -20,6 +20,7 @@ const ABAS: { id: Aba; rotulo: string; icone: typeof ClipboardList }[] = [
 ];
 
 export default function Painel() {
+  usarTituloDoPainel();
   const sessao = trpc.painel.sessao.useQuery();
 
   if (sessao.isLoading) {
@@ -36,6 +37,21 @@ export default function Painel() {
 
   if (!sessao.data?.autenticado) return <LoginPainel />;
   return <PainelConteudo />;
+}
+
+function usarTituloDoPainel() {
+  useEffect(() => {
+    const tituloAnterior = document.title;
+    document.title = "RCT Ponto — Painel do gestor";
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow";
+    document.head.appendChild(meta);
+    return () => {
+      document.title = tituloAnterior;
+      meta.remove();
+    };
+  }, []);
 }
 
 function PainelConteudo() {
