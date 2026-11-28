@@ -4,9 +4,8 @@ services:
     runtime: docker
     plan: free
     region: ohio
-    branch: main
-    repo: https://github.com/RaulTravagin/rct-ponto
     dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
