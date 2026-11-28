@@ -1,0 +1,113 @@
+import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
+import { parse as parseCookieHeader } from "cookie";
+import { eq } from "drizzle-orm";
+import type { Request } from "express";
+import { SignJWT, jwtVerify } from "jose";
+import { configuracoes } from "../../drizzle/schema";
+import { getDb } from "../db";
+
+/** Nome próprio do cookie de sessão do painel (não usa o cookie da plataforma). */
+export const ADMIN_COOKIE = "ft_admin_session";
+const ADMIN_PIN_KEY = "admin_pin";
+const PIN_PADRAO = process.env.ADMIN_PIN?.trim() || "123456";
+const SESSAO_MS = 30 * 24 * 60 * 60 * 1000;
+
+const hashPin = (pin: string, salt: string): string =>
+  scryptSync(pin, salt, 32).toString("hex");
+
+const secretKey = () =>
+  new TextEncoder().encode(
+    `${process.env.MANUS_JWT_SECRET || "ft-painel-dev"}:ft-painel-admin`
+  );
+
+type PinRegistro = { salt: string; hash: string };
+
+const parseRegistro = (valor: string | null | undefined): PinRegistro | null => {
+  if (!valor) return null;
+  const [salt, hash] = valor.split(":");
+  if (!salt || !hash) return null;
+  return { salt, hash };
+};
+
+/** Lê o PIN gravado; na primeira execução grava o PIN padrão. */
+async function obterRegistroPin(): Promise<PinRegistro> {
+  const db = await getDb();
+  if (!db) throw new Error("Banco de dados indisponível");
+
+  const linhas = await db
+    .select()
+    .from(configuracoes)
+    .where(eq(configuracoes.chave, ADMIN_PIN_KEY))
+    .limit(1);
+
+  const existente = parseRegistro(linhas[0]?.valor);
+  if (existente) return existente;
+
+  const salt = randomBytes(16).toString("hex");
+  const registro = { salt, hash: hashPin(PIN_PADRAO, salt) };
+  await db
+    .insert(configuracoes)
+    .values({ chave: ADMIN_PIN_KEY, valor: `${registro.salt}:${registro.hash}` })
+    .onDuplicateKeyUpdate({ set: { valor: `${registro.salt}:${registro.hash}` } });
+  return registro;
+}
+
+export async function verificarPin(pin: string): Promise<boolean> {
+  if (typeof pin !== "string" || pin.length === 0) return false;
+  const registro = await obterRegistroPin();
+  const tentativa = Buffer.from(hashPin(pin, registro.salt), "hex");
+  const esperado = Buffer.from(registro.hash, "hex");
+  if (tentativa.length !== esperado.length) return false;
+  return timingSafeEqual(tentativa, esperado);
+}
+
+export async function definirPin(novoPin: string): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Banco de dados indisponível");
+  const salt = randomBytes(16).toString("hex");
+  const valor = `${salt}:${hashPin(novoPin, salt)}`;
+  await db
+    .insert(configuracoes)
+    .values({ chave: ADMIN_PIN_KEY, valor })
+    .onDuplicateKeyUpdate({ set: { valor } });
+}
+
+export async function criarTokenAdmin(): Promise<string> {
+  const agora = Date.now();
+  return new SignJWT({ papel: "admin" })
+    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+    .setIssuedAt(Math.floor(agora / 1000))
+    .setExpirationTime(Math.floor((agora + SESSAO_MS) / 1000))
+    .sign(secretKey());
+}
+
+export async function tokenAdminValido(token: string | undefined): Promise<boolean> {
+  if (!token) return false;
+  try {
+    const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"] });
+    return payload.papel === "admin";
+  } catch {
+    return false;
+  }
+}
+
+export function lerCookieAdmin(req: Request): string | undefined {
+  const header = req.headers.cookie;
+  if (!header) return undefined;
+  const cookies = parseCookieHeader(header);
+  return cookies[ADMIN_COOKIE];
+}
+
+export async function sessaoAdminValida(req: Request): Promise<boolean> {
+  return tokenAdminValido(lerCookieAdmin(req));
+}
+
+export const opcoesCookieAdmin = () => ({
+  httpOnly: true as const,
+  path: "/",
+  sameSite: "none" as const,
+  secure: true as const,
+  maxAge: SESSAO_MS,
+});
+
+export const MAX_AGE_ADMIN = SESSAO_MS;

@@ -40,77 +40,79 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Narrow", "Archivo", ui-sans-serif, sans-serif;
+  --font-mono: "Archivo", ui-monospace, monospace;
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --primary: #1b2a41;
+  --primary-foreground: #fbf7ec;
+  --sidebar-primary: #1b2a41;
+  --sidebar-primary-foreground: #fbf7ec;
+  --chart-1: #1b2a41;
+  --chart-2: #e8b23a;
+  --chart-3: #4c6a8a;
+  --chart-4: #a93b2b;
+  --chart-5: #2f6b4f;
+  --radius: 0.2rem;
+  --background: #f3efe4;
+  --foreground: #1b2a41;
+  --card: #fffdf7;
+  --card-foreground: #1b2a41;
+  --popover: #fffdf7;
+  --popover-foreground: #1b2a41;
+  --secondary: #e8b23a;
+  --secondary-foreground: #1b2a41;
+  --muted: #e9e3d4;
+  --muted-foreground: #6e6656;
+  --accent: #e8b23a;
+  --accent-foreground: #1b2a41;
+  --destructive: #a93b2b;
+  --destructive-foreground: #fff8ee;
+  --border: #d5ccb8;
+  --input: #d5ccb8;
+  --ring: #1b2a41;
+  --sidebar: #fbf7ec;
+  --sidebar-foreground: #1b2a41;
+  --sidebar-accent: #e9e3d4;
+  --sidebar-accent-foreground: #1b2a41;
+  --sidebar-border: #d5ccb8;
+  --sidebar-ring: #1b2a41;
+  --tinta: #1b2a41;
+  --carimbo: #e8b23a;
+  --papel: #f3efe4;
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --background: #131c29;
+  --foreground: #ece5d5;
+  --card: #1b2a41;
+  --card-foreground: #ece5d5;
+  --popover: #1b2a41;
+  --popover-foreground: #ece5d5;
+  --primary: #e8b23a;
+  --primary-foreground: #1b2a41;
+  --secondary: #24354f;
+  --secondary-foreground: #ece5d5;
+  --muted: #24354f;
+  --muted-foreground: #a9a293;
+  --accent: #e8b23a;
+  --accent-foreground: #1b2a41;
+  --destructive: #c85c4a;
+  --destructive-foreground: #fff8ee;
+  --border: #33465f;
+  --input: #33465f;
+  --ring: #e8b23a;
+  --sidebar: #1b2a41;
+  --sidebar-foreground: #ece5d5;
+  --sidebar-accent: #24354f;
+  --sidebar-accent-foreground: #ece5d5;
+  --sidebar-border: #33465f;
+  --sidebar-ring: #e8b23a;
+  --tinta: #ece5d5;
+  --carimbo: #e8b23a;
+  --papel: #131c29;
 }
 
 @layer base {
@@ -174,4 +176,98 @@
       max-width: 1280px; /* Standard content width */
     }
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Ficha de Ponto Industrial — motivos visuais do sistema
+   --------------------------------------------------------------------------- */
+
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(27, 42, 65, 0.09) 1px, transparent 1.6px);
+  background-size: 18px 18px;
+  font-feature-settings: "ss01" 1;
+}
+
+.ficha {
+  background-color: var(--card);
+  border: 2px solid var(--foreground);
+  box-shadow: 6px 6px 0 rgba(27, 42, 65, 0.12);
+}
+
+.ficha-pautada {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    rgba(27, 42, 65, 0.07) 33px,
+    rgba(27, 42, 65, 0.07) 34px
+  );
+}
+
+.regua-topo {
+  border-top: 6px solid var(--foreground);
+}
+
+.regua-fina {
+  border-top: 1px solid var(--border);
+}
+
+.rotulo {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+.numero-ponto {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 2px solid currentColor;
+  padding: 0.12rem 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-2.5deg);
+}
+
+.selo--pendente {
+  color: #a93b2b;
+}
+
+.selo--pago {
+  color: #2f6b4f;
+}
+
+.perfuracao {
+  background-image: radial-gradient(circle, var(--border) 1.4px, transparent 1.6px);
+  background-size: 14px 14px;
+}
+
+.titulo-industrial {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+.hachura {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(27, 42, 65, 0.14) 0,
+    rgba(27, 42, 65, 0.14) 6px,
+    transparent 6px,
+    transparent 12px
+  );
 }
