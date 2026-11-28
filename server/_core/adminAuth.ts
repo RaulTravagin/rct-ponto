@@ -3,8 +3,8 @@ import { parse as parseCookieHeader } from "cookie";
 import { eq } from "drizzle-orm";
 import type { Request } from "express";
 import { SignJWT, jwtVerify } from "jose";
-import { configuracoes } from "../../drizzle/schema";
 import { getDb } from "../db";
+import { configuracoes, usandoPostgres } from "../ft/tabelas";
 
 /** Nome próprio do cookie de sessão do painel (não usa o cookie da plataforma). */
 export const ADMIN_COOKIE = "ft_admin_session";
@@ -15,6 +15,34 @@ const SESSAO_MS = 30 * 24 * 60 * 60 * 1000;
 
 const hashPin = (pin: string, salt: string): string =>
   scryptSync(pin, salt, 32).toString("hex");
+
+/**
+ * Grava um par chave/valor em `configuracoes`. No Postgres o upsert usa
+ * `onConflictDoUpdate`; no MySQL, `onDuplicateKeyUpdate`.
+ */
+async function salvarConfiguracao(
+  db: any,
+  chave: string,
+  valor: string,
+  sobrescrever: boolean
+): Promise<void> {
+  if (usandoPostgres) {
+    const consulta = db.insert(configuracoes).values({ chave, valor });
+    if (sobrescrever) {
+      await consulta.onConflictDoUpdate({
+        target: configuracoes.chave,
+        set: { valor, updatedAt: new Date() },
+      });
+    } else {
+      await consulta.onConflictDoNothing();
+    }
+    return;
+  }
+  await db
+    .insert(configuracoes)
+    .values({ chave, valor })
+    .onDuplicateKeyUpdate({ set: sobrescrever ? { valor } : { chave } });
+}
 
 type PinRegistro = { salt: string; hash: string };
 
@@ -51,10 +79,7 @@ async function obterSegredo(): Promise<string> {
   if (existente) return existente;
 
   const novo = randomBytes(48).toString("hex");
-  await db
-    .insert(configuracoes)
-    .values({ chave: ADMIN_SEGREDO_KEY, valor: novo })
-    .onDuplicateKeyUpdate({ set: { chave: ADMIN_SEGREDO_KEY } });
+  await salvarConfiguracao(db, ADMIN_SEGREDO_KEY, novo, false);
 
   return (await ler()) ?? novo;
 }
@@ -77,10 +102,7 @@ async function obterRegistroPin(): Promise<PinRegistro> {
 
   const salt = randomBytes(16).toString("hex");
   const registro = { salt, hash: hashPin(PIN_PADRAO, salt) };
-  await db
-    .insert(configuracoes)
-    .values({ chave: ADMIN_PIN_KEY, valor: `${registro.salt}:${registro.hash}` })
-    .onDuplicateKeyUpdate({ set: { valor: `${registro.salt}:${registro.hash}` } });
+  await salvarConfiguracao(db, ADMIN_PIN_KEY, `${registro.salt}:${registro.hash}`, true);
   return registro;
 }
 
@@ -107,10 +129,7 @@ export async function definirPin(novoPin: string): Promise<void> {
   if (!db) throw new Error("Banco de dados indisponível");
   const salt = randomBytes(16).toString("hex");
   const valor = `${salt}:${hashPin(novoPin, salt)}`;
-  await db
-    .insert(configuracoes)
-    .values({ chave: ADMIN_PIN_KEY, valor })
-    .onDuplicateKeyUpdate({ set: { valor } });
+  await salvarConfiguracao(db, ADMIN_PIN_KEY, valor, true);
 }
 
 export async function criarTokenAdmin(): Promise<string> {

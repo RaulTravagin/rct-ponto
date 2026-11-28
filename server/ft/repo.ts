@@ -1,19 +1,34 @@
-import { and, desc, eq, gte, inArray, like, lte, or, sql, type SQL } from "drizzle-orm";
-import {
-  colaboradores,
-  lancamentos,
-  postos,
-  type Colaborador,
-  type Lancamento,
-  type Posto,
-} from "../../drizzle/schema";
+import { and, desc, eq, gte, ilike, inArray, like, lte, or, sql, type SQL } from "drizzle-orm";
+import type { Colaborador, Lancamento, Posto } from "../../drizzle/schema";
 import { calcularMinutos, calcularValorTotal, normalizarNome } from "../../shared/ft";
 import { getDb } from "../db";
+import { colaboradores, lancamentos, postos, usandoPostgres } from "./tabelas";
 
 async function db() {
   const conexao = await getDb();
   if (!conexao) throw new Error("Banco de dados indisponível");
   return conexao;
+}
+
+/** Busca textual: no Postgres usa ILIKE para manter a busca insensível a caixa. */
+function contem(coluna: any, termo: string): SQL {
+  return usandoPostgres ? ilike(coluna, termo) : like(coluna, termo);
+}
+
+/**
+ * Insere e devolve o registro criado. O Postgres só retorna o id com
+ * `returning()`, enquanto o MySQL devolve `insertId` no cabeçalho do resultado.
+ */
+async function inserirRetornando(tabela: any, valores: Record<string, unknown>): Promise<any> {
+  const conexao = await db();
+  if (usandoPostgres) {
+    const [criado] = await conexao.insert(tabela).values(valores).returning();
+    return criado;
+  }
+  const resultado = await conexao.insert(tabela).values(valores);
+  const id = Number(resultado[0].insertId);
+  const [criado] = await conexao.select().from(tabela).where(eq(tabela.id, id)).limit(1);
+  return criado;
 }
 
 export type FiltrosLancamentos = {
@@ -37,8 +52,8 @@ function condicoes(filtros: FiltrosLancamentos): SQL | undefined {
   if (filtros.busca && filtros.busca.trim()) {
     const termo = `%${filtros.busca.trim()}%`;
     const busca = or(
-      like(lancamentos.colaboradorNome, termo),
-      like(lancamentos.postoNome, termo)
+      contem(lancamentos.colaboradorNome, termo),
+      contem(lancamentos.postoNome, termo)
     );
     if (busca) lista.push(busca);
   }
@@ -221,10 +236,7 @@ export async function criarLancamento(
     observacao: entrada.observacao?.trim() || null,
   };
 
-  const resultado = await conexao.insert(lancamentos).values(valores);
-  const id = Number(resultado[0].insertId);
-  const [criado] = await conexao.select().from(lancamentos).where(eq(lancamentos.id, id)).limit(1);
-  return criado;
+  return inserirRetornando(lancamentos, valores);
 }
 
 export type EdicaoLancamento = {
@@ -294,6 +306,7 @@ export async function atualizarLancamento(edicao: EdicaoLancamento): Promise<Lan
     status,
     observacao: edicao.observacao === undefined ? atual.observacao : edicao.observacao?.trim() || null,
     pagoEm: status === "pago" ? atual.pagoEm ?? new Date() : null,
+    updatedAt: new Date(),
   };
 
   await conexao.update(lancamentos).set(conjunto).where(eq(lancamentos.id, edicao.id));
@@ -322,9 +335,10 @@ export async function marcarPagamento(
       status,
       // Mantém a data do primeiro pagamento quando o registro já estava pago.
       pagoEm: status === "pago" ? sql`COALESCE(${lancamentos.pagoEm}, NOW())` : null,
+      updatedAt: new Date(),
     })
     .where(inArray(lancamentos.id, ids));
-  return Number(resultado[0]?.affectedRows ?? ids.length);
+  return Number(resultado?.[0]?.affectedRows ?? resultado?.rowCount ?? ids.length);
 }
 
 export async function listarPostos(incluirInativos = false): Promise<Posto[]> {
@@ -341,18 +355,11 @@ export async function criarPosto(dados: {
   endereco?: string | null;
   ativo?: boolean;
 }): Promise<Posto> {
-  const conexao = await db();
-  const resultado = await conexao.insert(postos).values({
+  return inserirRetornando(postos, {
     nome: dados.nome.trim(),
     endereco: dados.endereco?.trim() || null,
     ativo: dados.ativo ?? true,
   });
-  const [criado] = await conexao
-    .select()
-    .from(postos)
-    .where(eq(postos.id, Number(resultado[0].insertId)))
-    .limit(1);
-  return criado;
 }
 
 export async function atualizarPosto(dados: {
@@ -394,20 +401,13 @@ export async function criarColaborador(dados: {
   valorHoraCentavos?: number;
   ativo?: boolean;
 }): Promise<Colaborador> {
-  const conexao = await db();
-  const resultado = await conexao.insert(colaboradores).values({
+  return inserirRetornando(colaboradores, {
     nome: dados.nome.trim(),
     tipo: dados.tipo,
     telefone: dados.telefone?.trim() || null,
     valorHoraCentavos: Math.max(0, dados.valorHoraCentavos ?? 0),
     ativo: dados.ativo ?? true,
   });
-  const [criado] = await conexao
-    .select()
-    .from(colaboradores)
-    .where(eq(colaboradores.id, Number(resultado[0].insertId)))
-    .limit(1);
-  return criado;
 }
 
 export async function atualizarColaborador(dados: {
