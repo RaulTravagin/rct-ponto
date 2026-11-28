@@ -9,11 +9,7 @@ import {
   User,
 } from "lucide-react";
 import { Cabecalho } from "@/components/ft/Marca";
-import {
-  botaoPrimario,
-  botaoSecundario,
-  campoBase,
-} from "@/components/ft/estilos";
+import { botaoPrimario, campoBase } from "@/components/ft/estilos";
 import { trpc } from "@/lib/trpc";
 import {
   calcularMinutos,
@@ -128,16 +124,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      <Cabecalho
-        acao={
-          <a
-            href="/painel"
-            className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Painel do gestor
-          </a>
-        }
-      />
+      <Cabecalho />
 
       <main className="container pb-16 pt-8 sm:pt-12">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
@@ -199,7 +186,7 @@ export default function Home() {
                   </div>
 
                   <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
-                    O gestor recebeu o aviso e vai conferir o lançamento no painel.
+                    O gestor recebeu o aviso e vai conferir o lançamento.
                     O pagamento aparece como <strong>pendente</strong> até ser
                     marcado como pago.
                   </p>
@@ -208,9 +195,6 @@ export default function Home() {
                     <button type="button" onClick={limpar} className={botaoPrimario}>
                       Lançar outra FT
                     </button>
-                    <a href="/painel" className={botaoSecundario}>
-                      Ir para o painel
-                    </a>
                   </div>
                 </div>
               </div>
@@ -494,7 +478,7 @@ export default function Home() {
                 O cálculo aparece no cartão ao lado, já descontando o intervalo.
               </Passo>
               <Passo numero="3" titulo="Aguarde a conferência">
-                O gestor recebe o aviso na hora e libera o pagamento no painel.
+                O gestor recebe o aviso na hora e libera o pagamento.
               </Passo>
             </div>
           </aside>
@@ -507,9 +491,7 @@ export default function Home() {
             <CalendarDays className="h-3.5 w-3.5" />
             RCT Ponto — controle interno de folgas trabalhadas e freelancers
           </p>
-          <a href="/painel" className="font-semibold hover:text-foreground">
-            Acesso do gestor →
-          </a>
+
         </div>
       </footer>
     </div>

@@ -69,7 +69,6 @@ export function LoginPainel() {
                   <input
                     id="senha"
                     type="password"
-                    inputMode="numeric"
                     autoComplete="current-password"
                     className={campoBase + " numero-ponto tracking-[0.3em]"}
                     placeholder="••••••"
