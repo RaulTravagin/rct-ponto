@@ -440,7 +440,7 @@ export function AbaLancamentos({
                   <input
                     type="checkbox"
                     aria-label="Selecionar todos"
-                    className="h-4 w-4 accent-[#1B2A41]"
+                    className="h-4 w-4 accent-[#101010]"
                     checked={todosSelecionados}
                     onChange={alternarTodos}
                   />
@@ -473,7 +473,7 @@ export function AbaLancamentos({
                     <input
                       type="checkbox"
                       aria-label={`Selecionar ${item.colaboradorNome}`}
-                      className="h-4 w-4 accent-[#1B2A41]"
+                      className="h-4 w-4 accent-[#101010]"
                       checked={selecionados.includes(item.id)}
                       onChange={() => alternar(item.id)}
                     />
@@ -641,7 +641,7 @@ function CartaoTotal({
       <p
         className={
           "numero-ponto titulo-industrial mt-1 text-2xl leading-none " +
-          (alerta ? "text-[#A93B2B]" : "")
+          (alerta ? "text-[#8A5A00]" : "")
         }
       >
         {valor}

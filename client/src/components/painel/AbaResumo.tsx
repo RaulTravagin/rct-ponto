@@ -83,7 +83,7 @@ function Bloco({
           (pequeno
             ? "mt-1 text-[13.5px] font-semibold "
             : "numero-ponto titulo-industrial mt-1 text-2xl ") +
-          (alerta ? "text-[#A93B2B]" : "")
+          (alerta ? "text-[#8A5A00]" : "")
         }
       >
         {valor}
@@ -159,7 +159,7 @@ function TabelaResumo({
                 <td
                   className={
                     "numero-ponto px-4 py-2 text-right text-[12.5px] font-semibold " +
-                    (grupo.pendente > 0 ? "text-[#A93B2B]" : "text-muted-foreground")
+                    (grupo.pendente > 0 ? "text-[#8A5A00]" : "text-muted-foreground")
                   }
                 >
                   {grupo.pendente > 0 ? formatarMoeda(grupo.pendente) : "—"}

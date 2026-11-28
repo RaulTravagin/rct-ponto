@@ -505,7 +505,7 @@ export default function Home() {
         <div className="container flex flex-col gap-2 py-6 text-[12px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2">
             <CalendarDays className="h-3.5 w-3.5" />
-            Ponto FT — controle interno de folgas trabalhadas e freelancers
+            RCT Ponto — controle interno de folgas trabalhadas e freelancers
           </p>
           <a href="/painel" className="font-semibold hover:text-foreground">
             Acesso do gestor →

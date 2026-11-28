@@ -100,7 +100,7 @@ function PainelConteudo() {
               <p
                 className={
                   "numero-ponto titulo-industrial text-xl sm:text-2xl " +
-                  (totais.pendente > 0 ? "text-[#A93B2B]" : "text-muted-foreground")
+                  (totais.pendente > 0 ? "text-[#8A5A00]" : "text-muted-foreground")
                 }
               >
                 {(totais.pendente / 100).toLocaleString("pt-BR", {
