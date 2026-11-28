@@ -9,16 +9,12 @@ import { getDb } from "../db";
 /** Nome próprio do cookie de sessão do painel (não usa o cookie da plataforma). */
 export const ADMIN_COOKIE = "ft_admin_session";
 const ADMIN_PIN_KEY = "admin_pin";
+const ADMIN_SEGREDO_KEY = "admin_session_secret";
 const PIN_PADRAO = process.env.ADMIN_PIN?.trim() || "123456";
 const SESSAO_MS = 30 * 24 * 60 * 60 * 1000;
 
 const hashPin = (pin: string, salt: string): string =>
   scryptSync(pin, salt, 32).toString("hex");
-
-const secretKey = () =>
-  new TextEncoder().encode(
-    `${process.env.MANUS_JWT_SECRET || "ft-painel-dev"}:ft-painel-admin`
-  );
 
 type PinRegistro = { salt: string; hash: string };
 
@@ -28,6 +24,42 @@ const parseRegistro = (valor: string | null | undefined): PinRegistro | null => 
   if (!salt || !hash) return null;
   return { salt, hash };
 };
+
+/**
+ * Segredo de assinatura da sessão: usa o segredo da plataforma quando existe e,
+ * na ausência dele, um segredo aleatório persistido no banco (nunca um valor fixo).
+ */
+async function obterSegredo(): Promise<string> {
+  const daPlataforma = process.env.MANUS_JWT_SECRET;
+  if (daPlataforma && daPlataforma.length >= 16) {
+    return `${daPlataforma}:ft-painel-admin`;
+  }
+
+  const db = await getDb();
+  if (!db) throw new Error("Banco de dados indisponível");
+
+  const ler = async () => {
+    const linhas = await db
+      .select()
+      .from(configuracoes)
+      .where(eq(configuracoes.chave, ADMIN_SEGREDO_KEY))
+      .limit(1);
+    return linhas[0]?.valor;
+  };
+
+  const existente = await ler();
+  if (existente) return existente;
+
+  const novo = randomBytes(48).toString("hex");
+  await db
+    .insert(configuracoes)
+    .values({ chave: ADMIN_SEGREDO_KEY, valor: novo })
+    .onDuplicateKeyUpdate({ set: { chave: ADMIN_SEGREDO_KEY } });
+
+  return (await ler()) ?? novo;
+}
+
+const chaveAssinatura = async () => new TextEncoder().encode(await obterSegredo());
 
 /** Lê o PIN gravado; na primeira execução grava o PIN padrão. */
 async function obterRegistroPin(): Promise<PinRegistro> {
@@ -61,6 +93,15 @@ export async function verificarPin(pin: string): Promise<boolean> {
   return timingSafeEqual(tentativa, esperado);
 }
 
+/** Avisa o painel quando a senha ainda é a padrão do sistema. */
+export async function senhaPadraoAtiva(): Promise<boolean> {
+  try {
+    return await verificarPin(PIN_PADRAO);
+  } catch {
+    return false;
+  }
+}
+
 export async function definirPin(novoPin: string): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Banco de dados indisponível");
@@ -78,13 +119,15 @@ export async function criarTokenAdmin(): Promise<string> {
     .setProtectedHeader({ alg: "HS256", typ: "JWT" })
     .setIssuedAt(Math.floor(agora / 1000))
     .setExpirationTime(Math.floor((agora + SESSAO_MS) / 1000))
-    .sign(secretKey());
+    .sign(await chaveAssinatura());
 }
 
 export async function tokenAdminValido(token: string | undefined): Promise<boolean> {
   if (!token) return false;
   try {
-    const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"] });
+    const { payload } = await jwtVerify(token, await chaveAssinatura(), {
+      algorithms: ["HS256"],
+    });
     return payload.papel === "admin";
   } catch {
     return false;

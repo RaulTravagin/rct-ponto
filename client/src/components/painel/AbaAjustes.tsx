@@ -98,9 +98,8 @@ export function AbaAjustes() {
           </button>
 
           <p className="text-[11.5px] leading-relaxed text-muted-foreground">
-            A senha inicial do sistema é <strong>123456</strong>. Se você ainda não
-            trocou, faça isso agora: o painel mostra valores e pagamentos de toda a
-            equipe.
+            Use uma senha que só você conheça: o painel mostra valores e pagamentos
+            de toda a equipe.
           </p>
         </form>
       </section>

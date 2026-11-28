@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BarChart3, ClipboardList, LogOut, Settings2, Users } from "lucide-react";
+import { AlertTriangle, BarChart3, ClipboardList, LogOut, Settings2, Users } from "lucide-react";
 import { Cabecalho } from "@/components/ft/Marca";
 import { AbaLancamentos } from "@/components/painel/AbaLancamentos";
 import { AbaResumo } from "@/components/painel/AbaResumo";
@@ -43,6 +43,7 @@ function PainelConteudo() {
   const [aba, setAba] = useState<Aba>("lancamentos");
   const [filtros, setFiltros] = useState<Filtros>({ ...limitesMes(0) });
 
+  const sessao = trpc.painel.sessao.useQuery();
   const lista = trpc.painel.listar.useQuery(filtros);
   const postos = trpc.painel.postos.listar.useQuery({ incluirInativos: true });
   const colaboradores = trpc.painel.colaboradores.listar.useQuery({
@@ -96,7 +97,12 @@ function PainelConteudo() {
           {totais && (
             <div className="text-right">
               <p className="rotulo">Em aberto</p>
-              <p className="numero-ponto titulo-industrial text-xl text-[#A93B2B] sm:text-2xl">
+              <p
+                className={
+                  "numero-ponto titulo-industrial text-xl sm:text-2xl " +
+                  (totais.pendente > 0 ? "text-[#A93B2B]" : "text-muted-foreground")
+                }
+              >
                 {(totais.pendente / 100).toLocaleString("pt-BR", {
                   style: "currency",
                   currency: "BRL",
@@ -106,6 +112,25 @@ function PainelConteudo() {
           )}
         </div>
       </div>
+
+      {sessao.data?.senhaPadrao && (
+        <div className="border-b-2 border-[#E8B23A] bg-[#E8B23A]/20">
+          <div className="container flex flex-wrap items-center gap-x-2 gap-y-1 py-2.5 text-[12.5px]">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#8A5A00]" />
+            <span className="font-semibold">O painel ainda usa a senha inicial.</span>
+            <span className="text-muted-foreground">
+              Troque por uma senha só sua para proteger os valores da equipe.
+            </span>
+            <button
+              type="button"
+              className="ml-auto font-display text-[11px] font-bold uppercase tracking-[0.14em] underline underline-offset-2 hover:text-foreground"
+              onClick={() => setAba("ajustes")}
+            >
+              Trocar agora
+            </button>
+          </div>
+        </div>
+      )}
 
       <nav className="border-b-2 border-foreground/15 bg-card">
         <div className="container flex gap-1 overflow-x-auto">
@@ -152,6 +177,7 @@ function PainelConteudo() {
             setFiltros={setFiltros}
             postos={postos.data ?? []}
             colaboradores={colaboradores.data ?? []}
+            aoAbrirCadastros={() => setAba("cadastros")}
           />
         )}
 

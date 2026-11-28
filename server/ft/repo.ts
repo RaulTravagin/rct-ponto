@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, inArray, like, lte, or, type SQL } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, like, lte, or, sql, type SQL } from "drizzle-orm";
 import {
   colaboradores,
   lancamentos,
@@ -7,7 +7,7 @@ import {
   type Lancamento,
   type Posto,
 } from "../../drizzle/schema";
-import { calcularMinutos, calcularValorTotal } from "../../shared/ft";
+import { calcularMinutos, calcularValorTotal, normalizarNome } from "../../shared/ft";
 import { getDb } from "../db";
 
 async function db() {
@@ -183,9 +183,13 @@ export async function criarLancamento(
       .from(colaboradores)
       .where(eq(colaboradores.id, entrada.colaboradorId))
       .limit(1);
-    colaborador = linhas[0];
-  } else {
-    colaborador = await buscarColaboradorPorNome(entrada.colaboradorNome);
+    // Só aceita o vínculo se o nome informado corresponder ao cadastro.
+    if (linhas[0] && normalizarNome(linhas[0].nome) === normalizarNome(entrada.colaboradorNome)) {
+      colaborador = linhas[0];
+    }
+  }
+  if (!colaborador) {
+    colaborador = await buscarColaboradorPorNome(entrada.colaboradorNome.trim());
   }
 
   let posto: Posto | undefined;
@@ -262,8 +266,20 @@ export async function atualizarLancamento(edicao: EdicaoLancamento): Promise<Lan
       : Math.max(0, edicao.valorTotalCentavos);
 
   const status = edicao.status ?? atual.status;
+  // Nome corrigido: refaz o vínculo pelo cadastro (ou deixa sem vínculo).
+  const nomeFinal = (edicao.colaboradorNome ?? atual.colaboradorNome).trim();
+  let colaboradorId =
+    edicao.colaboradorId === undefined ? atual.colaboradorId : edicao.colaboradorId;
+  if (normalizarNome(nomeFinal) !== normalizarNome(atual.colaboradorNome)) {
+    const encontrado = await buscarColaboradorPorNome(nomeFinal);
+    colaboradorId = encontrado?.id ?? null;
+  } else if (!colaboradorId) {
+    const encontrado = await buscarColaboradorPorNome(nomeFinal);
+    if (encontrado) colaboradorId = encontrado.id;
+  }
+
   const conjunto = {
-    colaboradorId: edicao.colaboradorId === undefined ? atual.colaboradorId : edicao.colaboradorId,
+    colaboradorId,
     colaboradorNome: edicao.colaboradorNome?.trim() || atual.colaboradorNome,
     tipo: edicao.tipo ?? atual.tipo,
     postoId: edicao.postoId === undefined ? atual.postoId : edicao.postoId,
@@ -302,7 +318,11 @@ export async function marcarPagamento(
   const conexao = await db();
   const resultado = await conexao
     .update(lancamentos)
-    .set({ status, pagoEm: status === "pago" ? new Date() : null })
+    .set({
+      status,
+      // Mantém a data do primeiro pagamento quando o registro já estava pago.
+      pagoEm: status === "pago" ? sql`COALESCE(${lancamentos.pagoEm}, NOW())` : null,
+    })
     .where(inArray(lancamentos.id, ids));
   return Number(resultado[0]?.affectedRows ?? ids.length);
 }

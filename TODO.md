@@ -45,4 +45,4 @@
 ## 10. Entrega
 - [x] Layout industrial (ficha de ponto): tipografia Archivo, azul-marinho e amarelo-carimbo, responsivo.
 - [x] Rotas declaradas em `/manus-routes.json`, `app.config.ts` com logo e metadados.
-- [ ] Verificação de tipos sem erros e checkpoint publicado.
+- [x] Verificação de tipos sem erros e checkpoint publicado.

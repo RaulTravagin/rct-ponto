@@ -6,6 +6,7 @@ import {
   criarTokenAdmin,
   definirPin,
   opcoesCookieAdmin,
+  senhaPadraoAtiva,
   sessaoAdminValida,
   verificarPin,
 } from "./_core/adminAuth";
@@ -58,12 +59,26 @@ function chaveTentativa(ip: string | undefined) {
 
 function registrarFalha(ip: string) {
   const chave = chaveTentativa(ip);
-  const atual = tentativasLogin.get(chave) ?? { total: 0, bloqueadoAte: 0 };
-  const total = atual.total + 1;
+  const agora = Date.now();
+  const atual = tentativasLogin.get(chave);
+  const vencido = !atual || (atual.bloqueadoAte > 0 && atual.bloqueadoAte <= agora);
+  const base = vencido ? { total: 0, bloqueadoAte: 0 } : atual;
+  const total = base.total + 1;
+
   tentativasLogin.set(chave, {
     total,
-    bloqueadoAte: total >= MAX_TENTATIVAS ? Date.now() + JANELA_BLOQUEIO_MS : atual.bloqueadoAte,
+    bloqueadoAte:
+      total >= MAX_TENTATIVAS ? agora + JANELA_BLOQUEIO_MS : base.bloqueadoAte,
   });
+
+  // Evita crescimento indefinido do mapa em execuções longas.
+  if (tentativasLogin.size > 200) {
+    for (const [chaveAntiga, registro] of tentativasLogin) {
+      if (registro.bloqueadoAte > 0 && registro.bloqueadoAte <= agora) {
+        tentativasLogin.delete(chaveAntiga);
+      }
+    }
+  }
 }
 
 function limparTentativas(ip: string) {
@@ -94,7 +109,6 @@ export const appRouter = router({
           id: colaborador.id,
           nome: colaborador.nome,
           tipo: colaborador.tipo,
-          valorHoraCentavos: colaborador.valorHoraCentavos,
         })),
       };
     }),
@@ -155,20 +169,23 @@ export const appRouter = router({
           console.warn("[FT] Falha ao notificar o responsável:", erro);
         }
 
+        // O comprovante do colaborador mostra apenas as horas: valores ficam no painel.
         return {
           id: lancamento.id,
           minutosTrabalhados: lancamento.minutosTrabalhados,
-          valorTotalCentavos: lancamento.valorTotalCentavos,
-          valorHoraCentavos: lancamento.valorHoraCentavos,
         };
       }),
   }),
 
   /** Rotas do painel administrativo. */
   painel: router({
-    sessao: publicProcedure.query(async ({ ctx }) => ({
-      autenticado: await sessaoAdminValida(ctx.req),
-    })),
+    sessao: publicProcedure.query(async ({ ctx }) => {
+      const autenticado = await sessaoAdminValida(ctx.req);
+      return {
+        autenticado,
+        senhaPadrao: autenticado ? await senhaPadraoAtiva() : false,
+      };
+    }),
 
     entrar: publicProcedure
       .input(z.object({ senha: z.string().min(1).max(64) }))
@@ -228,6 +245,7 @@ export const appRouter = router({
       .input(
         z.object({
           id: z.number().int().positive(),
+          colaboradorId: z.number().int().positive().nullable().optional(),
           colaboradorNome: texto(2, 120).optional(),
           tipo: z.enum(["ft", "freelancer"]).optional(),
           postoId: z.number().int().positive().nullable().optional(),

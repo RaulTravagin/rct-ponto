@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   BadgeCheck,
   Download,
@@ -40,6 +40,7 @@ type Props = {
   setFiltros: (filtros: Filtros) => void;
   postos: Posto[];
   colaboradores: Colaborador[];
+  aoAbrirCadastros: () => void;
 };
 
 export function AbaLancamentos({
@@ -50,6 +51,7 @@ export function AbaLancamentos({
   setFiltros,
   postos,
   colaboradores,
+  aoAbrirCadastros,
 }: Props) {
   const utils = trpc.useUtils();
   const [selecionados, setSelecionados] = useState<number[]>([]);
@@ -68,16 +70,36 @@ export function AbaLancamentos({
   });
 
   const excluir = trpc.painel.excluir.useMutation({
-    onSuccess: async () => {
+    onSuccess: async (_resultado, variaveis) => {
       await utils.painel.listar.invalidate();
+      setSelecionados(atual => atual.filter(id => id !== variaveis.id));
       setConfirmando(null);
       toast.success("Lançamento excluído.");
     },
     onError: falha => toast.error(falha.message || "Falha ao excluir."),
   });
 
+  // Seleção não pode sobreviver a mudanças de filtro (ids invisíveis no lote).
+  useEffect(() => {
+    setSelecionados([]);
+  }, [
+    filtros.dataInicio,
+    filtros.dataFim,
+    filtros.postoId,
+    filtros.colaboradorId,
+    filtros.tipo,
+    filtros.status,
+    filtros.busca,
+  ]);
+
+  const idsVisiveis = useMemo(
+    () => new Set(lancamentos.map(item => item.id)),
+    [lancamentos]
+  );
+  const selecionadosVisiveis = selecionados.filter(id => idsVisiveis.has(id));
+
   const todosSelecionados =
-    lancamentos.length > 0 && selecionados.length === lancamentos.length;
+    lancamentos.length > 0 && selecionadosVisiveis.length === lancamentos.length;
 
   const periodoAtivo = useMemo(() => {
     if (!filtros.dataInicio && !filtros.dataFim) return "Todo o período";
@@ -115,6 +137,7 @@ export function AbaLancamentos({
         "Valor/hora (R$)",
         "Valor total (R$)",
         "Status",
+        "Pago em",
         "Observação",
       ],
       lancamentos.map(item => [
@@ -129,11 +152,19 @@ export function AbaLancamentos({
         numeroBR(item.valorHoraCentavos / 100),
         numeroBR(item.valorTotalCentavos / 100),
         item.status === "pago" ? "Pago" : "Pendente",
+        item.pagoEm ? new Date(item.pagoEm).toLocaleDateString("pt-BR") : "",
         item.observacao ?? "",
       ])
     );
     toast.success("CSV gerado.");
   }
+
+  const filtroEspecifico =
+    Boolean(filtros.postoId) ||
+    Boolean(filtros.colaboradorId) ||
+    Boolean(filtros.tipo) ||
+    Boolean(filtros.status) ||
+    Boolean(filtros.busca);
 
   const temFiltro =
     Boolean(filtros.dataInicio) ||
@@ -347,7 +378,7 @@ export function AbaLancamentos({
           rotulo="Em aberto"
           valor={formatarMoeda(totais.pendente)}
           nota={`${formatarHoras(totais.pendenteMinutos)} a pagar`}
-          alerta
+          alerta={totais.pendente > 0}
         />
       </section>
 
@@ -371,14 +402,14 @@ export function AbaLancamentos({
         {selecionados.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 border-b-2 border-foreground/15 bg-secondary/25 px-4 py-2.5">
             <span className="font-display text-[12px] font-bold uppercase tracking-[0.1em]">
-              {selecionados.length} selecionado(s)
+              {selecionadosVisiveis.length} selecionado(s)
             </span>
             <div className="ml-auto flex flex-wrap gap-2">
               <button
                 type="button"
                 className={botaoCarimbo}
                 disabled={marcar.isPending}
-                onClick={() => marcar.mutate({ ids: selecionados, status: "pago" })}
+                onClick={() => marcar.mutate({ ids: selecionadosVisiveis, status: "pago" })}
               >
                 <BadgeCheck className="h-3.5 w-3.5" /> Marcar como pago
               </button>
@@ -386,7 +417,7 @@ export function AbaLancamentos({
                 type="button"
                 className={botaoSecundario}
                 disabled={marcar.isPending}
-                onClick={() => marcar.mutate({ ids: selecionados, status: "pendente" })}
+                onClick={() => marcar.mutate({ ids: selecionadosVisiveis, status: "pendente" })}
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Voltar a pendente
               </button>
@@ -484,6 +515,11 @@ export function AbaLancamentos({
                     >
                       {item.status === "pago" ? "Pago" : "Pendente"}
                     </span>
+                    {item.pagoEm && (
+                      <span className="mt-1 block whitespace-nowrap text-[10.5px] text-muted-foreground">
+                        {new Date(item.pagoEm).toLocaleDateString("pt-BR")}
+                      </span>
+                    )}
                   </td>
                   <td className="px-3 py-2.5">
                     {confirmando === item.id ? (
@@ -529,13 +565,22 @@ export function AbaLancamentos({
 
               {lancamentos.length === 0 && (
                 <tr>
-                  <td colSpan={10} className="px-4 py-14 text-center">
+                  <td colSpan={10} className="px-4 py-12 text-center">
                     <p className="font-display text-[13px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                      Nenhum lançamento com esses filtros
+                      {filtroEspecifico ? "Nenhum lançamento com esses filtros" : "Nenhum lançamento no período"}
                     </p>
-                    <p className="mt-1 text-[12.5px] text-muted-foreground">
-                      Ajuste o período ou limpe os filtros para ver tudo.
+                    <p className="mx-auto mt-1 max-w-md text-[12.5px] text-muted-foreground">
+                      {filtroEspecifico
+                        ? "Ajuste o período ou limpe os filtros para ver tudo."
+                        : "Cadastre os postos e a equipe, depois envie o link do formulário para os colaboradores lançarem as FTs."}
                     </p>
+                    <button
+                      type="button"
+                      className={botaoSecundario + " mt-4"}
+                      onClick={aoAbrirCadastros}
+                    >
+                      Cadastrar postos e equipe
+                    </button>
                   </td>
                 </tr>
               )}

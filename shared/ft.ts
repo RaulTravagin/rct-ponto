@@ -28,6 +28,8 @@ export function calcularMinutos(
   const inicio = horarioParaMinutos(entrada);
   const fim = horarioParaMinutos(saida);
   if (inicio === null || fim === null) return 0;
+  // Horários iguais não são uma jornada de 24h: é quase sempre erro de digitação.
+  if (fim === inicio) return 0;
   const bruto = fim > inicio ? fim - inicio : fim + 24 * 60 - inicio;
   const liquido = bruto - Math.max(0, intervaloMinutos || 0);
   return liquido > 0 ? liquido : 0;
@@ -40,6 +42,16 @@ export function calcularValorTotal(
 ): number {
   if (minutos <= 0 || valorHoraCentavos <= 0) return 0;
   return Math.round((minutos / 60) * valorHoraCentavos);
+}
+
+/** Compara nomes ignorando maiúsculas, acentos e espaços nas pontas. */
+export function normalizarNome(valor: string | null | undefined): string {
+  return (valor ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
 }
 
 export function formatarHoras(minutos: number): string {
@@ -68,9 +80,16 @@ export function valorParaCentavos(valor: string | number | null | undefined): nu
   }
   const limpo = valor.replace(/[^\d,.-]/g, "").trim();
   if (!limpo) return 0;
-  const normalizado = limpo.includes(",")
-    ? limpo.replace(/\./g, "").replace(",", ".")
-    : limpo;
+  let normalizado: string;
+  if (limpo.includes(",")) {
+    // Padrão brasileiro: ponto é milhar, vírgula é decimal.
+    normalizado = limpo.replace(/\./g, "").replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(limpo)) {
+    // "1.234" é mil duzentos e trinta e quatro, não um vírgula vinte e três.
+    normalizado = limpo.replace(/\./g, "");
+  } else {
+    normalizado = limpo;
+  }
   const numero = Number(normalizado);
   return Number.isFinite(numero) ? Math.round(numero * 100) : 0;
 }

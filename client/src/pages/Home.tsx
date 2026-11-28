@@ -17,17 +17,13 @@ import {
 import { trpc } from "@/lib/trpc";
 import {
   calcularMinutos,
-  calcularValorTotal,
   dataParaInput,
   formatarHoras,
-  formatarMoeda,
 } from "@shared/ft";
 
 type Resultado = {
   id: number;
   minutosTrabalhados: number;
-  valorTotalCentavos: number;
-  valorHoraCentavos: number;
 };
 
 const normalizar = (valor: string) =>
@@ -61,9 +57,6 @@ export default function Home() {
   }, [nome, opcoes.data?.colaboradores]);
 
   const minutos = calcularMinutos(entrada, saida, Number(intervalo) || 0);
-  const valorEstimado = colaborador
-    ? calcularValorTotal(minutos, colaborador.valorHoraCentavos)
-    : 0;
 
   const nomePosto =
     posto === "outro"
@@ -200,14 +193,9 @@ export default function Home() {
                         {formatarHoras(resultado.minutosTrabalhados)}
                       </p>
                     </div>
-                    {resultado.valorTotalCentavos > 0 && (
-                      <div className="text-right">
-                        <p className="rotulo">Valor calculado</p>
-                        <p className="numero-ponto titulo-industrial text-2xl">
-                          {formatarMoeda(resultado.valorTotalCentavos)}
-                        </p>
-                      </div>
-                    )}
+                    <p className="max-w-[240px] text-right text-[11.5px] leading-relaxed text-muted-foreground">
+                      O valor é calculado pelo gestor conforme o seu cadastro.
+                    </p>
                   </div>
 
                   <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
@@ -492,15 +480,6 @@ export default function Home() {
                     </p>
                   )}
                 </div>
-
-                {valorEstimado > 0 && (
-                  <div className="flex items-baseline justify-between border-t border-border pt-3">
-                    <span className="rotulo">Valor estimado</span>
-                    <span className="numero-ponto text-lg font-semibold">
-                      {formatarMoeda(valorEstimado)}
-                    </span>
-                  </div>
-                )}
               </div>
 
               <div className="hachura h-2 w-full" />

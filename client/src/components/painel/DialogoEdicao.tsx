@@ -50,7 +50,11 @@ export function DialogoEdicao({
     status: lancamento.status,
     observacao: lancamento.observacao ?? "",
   });
-  const [totalManual, setTotalManual] = useState(false);
+  // Se o total gravado difere do cálculo, ele foi definido manualmente: preserva.
+  const [totalManual, setTotalManual] = useState(
+    lancamento.valorTotalCentavos !==
+      calcularValorTotal(lancamento.minutosTrabalhados, lancamento.valorHoraCentavos)
+  );
   const [erro, setErro] = useState<string | null>(null);
 
   const minutos = calcularMinutos(
@@ -103,7 +107,9 @@ export function DialogoEdicao({
       horaSaida: form.horaSaida,
       intervaloMinutos: Number(form.intervaloMinutos) || 0,
       valorHoraCentavos,
-      valorTotalCentavos: valorParaCentavos(form.valorTotal),
+      // Sem valor manual, o servidor recalcula a partir das horas.
+      valorTotalCentavos:
+        totalManual && form.valorTotal.trim() ? valorParaCentavos(form.valorTotal) : null,
       status: form.status,
       observacao: form.observacao.trim() || null,
     });
@@ -320,6 +326,12 @@ export function DialogoEdicao({
                   <option value="pendente">Pendente</option>
                   <option value="pago">Pago</option>
                 </select>
+                {lancamento.pagoEm && (
+                  <p className="mt-1 text-[10.5px] text-muted-foreground">
+                    Pago em{" "}
+                    {new Date(lancamento.pagoEm).toLocaleDateString("pt-BR")}
+                  </p>
+                )}
               </div>
             </div>
 
