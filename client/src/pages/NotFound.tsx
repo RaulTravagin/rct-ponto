@@ -43,7 +43,7 @@ export default function NotFound() {
           <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">
             O endereço que você tentou abrir não existe ou foi alterado.
             <br />
-            Volte ao formulário para registrar sua FT ou diária.
+            Volte ao formulário para registrar seu plantão.
           </p>
 
           <button

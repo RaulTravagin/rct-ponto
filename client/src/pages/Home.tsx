@@ -11,7 +11,13 @@ import {
 import { Cabecalho } from "@/components/ft/Marca";
 import { botaoPrimario, campoBase } from "@/components/ft/estilos";
 import { trpc } from "@/lib/trpc";
-import { calcularMinutos, dataParaInput, formatarHoras } from "@shared/ft";
+import {
+  ROTULOS_TIPO,
+  ROTULOS_VINCULO,
+  calcularMinutos,
+  dataParaInput,
+  formatarHoras,
+} from "@shared/ft";
 
 type Resultado = {
   id: number;
@@ -84,7 +90,7 @@ export default function Home() {
       return;
     }
     if (!data) {
-      setErro("Informe a data da FT.");
+      setErro("Informe a data do plantão.");
       return;
     }
     if (!entrada || !saida) {
@@ -131,16 +137,16 @@ export default function Home() {
           <section>
             <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-[12px] font-medium text-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-              Lançamento do colaborador
+              Registro de plantão
             </span>
 
             <h1 className="mt-4 text-[30px] font-bold leading-[1.12] tracking-tight sm:text-[38px]">
-              Registre sua FT
-              <br className="hidden sm:block" /> ou diária de freelancer
+              Registre seu plantão
+              <br className="hidden sm:block" /> em menos de um minuto
             </h1>
             <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              Leva menos de um minuto. Informe o posto, o dia e os horários — o total
-              de horas aparece na hora.
+              Informe o posto, o dia e os horários. O total de horas aparece na hora e o
+              gestor confere os valores antes do pagamento.
             </p>
 
             {resultado ? (
@@ -154,18 +160,15 @@ export default function Home() {
                       Lançamento registrado
                     </h2>
                     <p className="mt-0.5 text-[13px] text-muted-foreground">
-                      Comprovante nº {resultado.id}
+                      Protocolo nº {resultado.id}
                     </p>
                   </div>
                   <span className="selo selo--pendente">Pendente</span>
                 </div>
 
                 <dl className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                  <Linha rotulo="Colaborador" valor={nome} />
-                  <Linha
-                    rotulo="Tipo"
-                    valor={tipo === "ft" ? "FT (folga trabalhada)" : "Freelancer"}
-                  />
+                  <Linha rotulo="Nome" valor={nome} />
+                  <Linha rotulo="Vínculo" valor={ROTULOS_TIPO[tipo]} />
                   <Linha rotulo="Posto" valor={nomePosto} />
                   <Linha rotulo="Data" valor={dataBR} />
                   <Linha rotulo="Chegada" valor={entrada} />
@@ -193,14 +196,14 @@ export default function Home() {
                 </p>
 
                 <button type="button" onClick={limpar} className={botaoPrimario + " mt-5 w-full sm:w-auto"}>
-                  Lançar outra FT
+                  Registrar outro plantão
                 </button>
               </div>
             ) : (
               <form onSubmit={enviar} className="ficha mt-7 p-5 sm:p-6">
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <h2 className="text-[16px] font-semibold tracking-tight">
-                    Dados do lançamento
+                    Dados do plantão
                   </h2>
                   <span className="rounded-md bg-muted px-2 py-1 text-[12px] font-medium text-muted-foreground">
                     {dataBR}
@@ -229,14 +232,13 @@ export default function Home() {
                     {colaborador && (
                       <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#2f6b4f]">
                         <CheckCircle2 className="h-3.5 w-3.5" />
-                        Cadastro encontrado (
-                        {colaborador.tipo === "freelancer" ? "freelancer" : "colaborador"})
+                        Cadastro encontrado ({ROTULOS_VINCULO[colaborador.tipo]})
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <span className={rotuloCampo}>Tipo de lançamento</span>
+                    <span className={rotuloCampo}>Vínculo</span>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -248,14 +250,14 @@ export default function Home() {
                             : "border-border bg-card hover:bg-muted")
                         }
                       >
-                        <span className="block text-[13.5px] font-semibold">FT</span>
+                        <span className="block text-[13.5px] font-semibold">Plantão extra</span>
                         <span
                           className={
                             "mt-0.5 block text-[11.5px] " +
                             (tipo === "ft" ? "text-primary-foreground/70" : "text-muted-foreground")
                           }
                         >
-                          Folga trabalhada
+                          Colaborador da escala
                         </span>
                       </button>
                       <button
@@ -268,7 +270,7 @@ export default function Home() {
                             : "border-border bg-card hover:bg-muted")
                         }
                       >
-                        <span className="block text-[13.5px] font-semibold">Freelancer</span>
+                        <span className="block text-[13.5px] font-semibold">Prestador de serviço</span>
                         <span
                           className={
                             "mt-0.5 block text-[11.5px] " +
@@ -277,7 +279,7 @@ export default function Home() {
                               : "text-muted-foreground")
                           }
                         >
-                          Diária avulsa
+                          Diária por serviço
                         </span>
                       </button>
                     </div>
@@ -405,12 +407,12 @@ export default function Home() {
                     disabled={criar.isPending}
                     className={botaoPrimario + " h-12 w-full text-[15px]"}
                   >
-                    {criar.isPending ? "Registrando…" : "Registrar lançamento"}
+                    {criar.isPending ? "Registrando…" : "Registrar plantão"}
                     {!criar.isPending && <ArrowRight className="h-4 w-4" />}
                   </button>
                   <p className="text-center text-[11.5px] leading-relaxed text-muted-foreground">
                     Confira os horários antes de enviar. Depois do envio, só o gestor
-                    pode corrigir os valores.
+                    pode corrigir os valores. Registro interno e informativo.
                   </p>
                 </div>
               </form>
@@ -421,7 +423,7 @@ export default function Home() {
             <div className="ficha sticky top-[76px] hidden overflow-hidden lg:block">
               <div className="border-b border-border px-5 py-4">
                 <p className="text-[12px] font-medium text-muted-foreground">
-                  Resumo do lançamento
+                  Resumo do plantão
                 </p>
                 <p className="numero-ponto mt-1 text-[15px] font-semibold">{dataBR}</p>
               </div>
@@ -429,7 +431,7 @@ export default function Home() {
               <div className="space-y-3.5 p-5">
                 <ResumoLinha
                   icone={<User className="h-4 w-4" />}
-                  rotulo="Colaborador"
+                  rotulo="Nome"
                   valor={nome.trim() || "—"}
                 />
                 <ResumoLinha
@@ -481,7 +483,10 @@ export default function Home() {
         <div className="container flex flex-col gap-1 py-5 text-[12px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2">
             <CalendarDays className="h-3.5 w-3.5" />
-            RCT Ponto — controle interno de folgas trabalhadas e freelancers
+            RCT Ponto — registro interno de plantões e serviços
+          </p>
+          <p className="text-[11.5px] text-muted-foreground">
+            Uso interno e informativo. Não substitui o registro oficial de ponto.
           </p>
         </div>
       </footer>

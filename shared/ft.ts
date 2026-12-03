@@ -113,9 +113,26 @@ export function dataParaInput(data: Date = new Date()): string {
   return `${ano}-${mes}-${dia}`;
 }
 
+/**
+ * Nomenclatura de RH usada na interface, no CSV e nos avisos.
+ * Evita termos informais ("FT", "freelancer") que possam sugerir vínculo
+ * irregular ou fragilizar a empresa em uma fiscalização trabalhista.
+ */
 export const ROTULOS_TIPO: Record<string, string> = {
-  ft: "FT (folga trabalhada)",
-  freelancer: "Freelancer",
+  ft: "Plantão extra",
+  freelancer: "Prestador de serviço",
+};
+
+/** Versão curta, para tabelas e selos. */
+export const ROTULOS_TIPO_CURTO: Record<string, string> = {
+  ft: "Plantão extra",
+  freelancer: "Prestador",
+};
+
+/** Como a pessoa aparece no cadastro. */
+export const ROTULOS_VINCULO: Record<string, string> = {
+  colaborador: "Colaborador",
+  freelancer: "Prestador de serviço",
 };
 
 export const ROTULOS_STATUS: Record<string, string> = {

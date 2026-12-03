@@ -109,7 +109,7 @@ function PainelConteudo() {
               Painel do gestor
             </p>
             <h1 className="mt-0.5 text-[24px] font-bold tracking-tight sm:text-[28px]">
-              Controle de FTs
+              Controle de plantões
             </h1>
           </div>
           {totais && (

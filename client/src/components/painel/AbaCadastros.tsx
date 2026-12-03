@@ -274,7 +274,7 @@ function SecaoColaboradores({
     onSuccess: async () => {
       await recarregar();
       setNovo({ nome: "", tipo: "colaborador", telefone: "", valorHora: "" });
-      toast.success("Colaborador cadastrado.");
+      toast.success("Cadastro salvo.");
     },
     onError: falha => toast.error(falha.message || "Não foi possível cadastrar."),
   });
@@ -302,7 +302,7 @@ function SecaoColaboradores({
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <UserRound className="h-4 w-4" />
         <h2 className="text-[13px] font-bold ">
-          Colaboradores e freelancers
+          Colaboradores e prestadores
         </h2>
         <span className="ml-auto text-[11px] text-muted-foreground">
           {colaboradores.filter(item => item.ativo).length} ativo(s)
@@ -342,7 +342,7 @@ function SecaoColaboradores({
           }
         >
           <option value="colaborador">Colaborador</option>
-          <option value="freelancer">Freelancer</option>
+          <option value="freelancer">Prestador de serviço</option>
         </select>
         <input
           className={campoCompacto}
@@ -390,7 +390,7 @@ function SecaoColaboradores({
                     }
                   >
                     <option value="colaborador">Colaborador</option>
-                    <option value="freelancer">Freelancer</option>
+                    <option value="freelancer">Prestador de serviço</option>
                   </select>
                   <input
                     className={campoCompacto}
@@ -448,7 +448,7 @@ function SecaoColaboradores({
                     {pessoa.nome}
                   </p>
                   <p className="truncate text-[11.5px] text-muted-foreground">
-                    {pessoa.tipo === "freelancer" ? "Freelancer" : "Colaborador"}
+                    {pessoa.tipo === "freelancer" ? "Prestador de serviço" : "Colaborador"}
                     {" · "}
                     {formatarMoeda(pessoa.valorHoraCentavos)}/h
                     {pessoa.telefone ? ` · ${pessoa.telefone}` : ""}
@@ -512,13 +512,13 @@ function SecaoColaboradores({
         ))}
         {colaboradores.length === 0 && (
           <li className="px-4 py-8 text-center text-[12.5px] text-muted-foreground">
-            Nenhum colaborador cadastrado ainda.
+            Nenhuma pessoa cadastrada ainda.
           </li>
         )}
       </ul>
       <p className="border-t border-border px-4 py-2.5 text-[11px] text-muted-foreground">
-        O valor/hora padrão preenche automaticamente o cálculo ao lançar a FT. Você
-        ainda pode ajustar caso a caso no painel.
+        O valor/hora padrão preenche o cálculo do plantão automaticamente. Você ainda
+        pode ajustar caso a caso no painel.
       </p>
     </section>
   );

@@ -35,7 +35,7 @@ export function Cabecalho({ acao }: { acao?: React.ReactNode }) {
               RCT Ponto
             </span>
             <span className="block text-[11px] text-muted-foreground">
-              Folgas trabalhadas
+              Plantões e serviços
             </span>
           </span>
         </a>

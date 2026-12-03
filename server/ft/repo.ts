@@ -1,6 +1,11 @@
 import { and, desc, eq, gte, ilike, inArray, like, lte, or, sql, type SQL } from "drizzle-orm";
 import type { Colaborador, Lancamento, Posto } from "../../drizzle/schema";
-import { calcularMinutos, calcularValorTotal, normalizarNome } from "../../shared/ft";
+import {
+  ROTULOS_TIPO_CURTO,
+  calcularMinutos,
+  calcularValorTotal,
+  normalizarNome,
+} from "../../shared/ft";
 import { getDb } from "../db";
 import { colaboradores, lancamentos, postos, usandoPostgres } from "./tabelas";
 
@@ -147,7 +152,7 @@ export function resumir(linhas: Lancamento[]) {
       linhas,
       linha => String(linha.colaboradorId ?? `nome:${linha.colaboradorNome.toLowerCase()}`),
       linha => linha.colaboradorNome,
-      linha => (linha.tipo === "ft" ? "FT" : "Freelancer")
+      linha => ROTULOS_TIPO_CURTO[linha.tipo] ?? ""
     ),
     porPosto: agrupar(
       linhas,

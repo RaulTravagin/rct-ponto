@@ -1,6 +1,12 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { HORARIO_REGEX, calcularMinutos, formatarHoras, formatarMoeda } from "../shared/ft";
+import {
+  HORARIO_REGEX,
+  ROTULOS_TIPO,
+  calcularMinutos,
+  formatarHoras,
+  formatarMoeda,
+} from "../shared/ft";
 import {
   ADMIN_COOKIE,
   criarTokenAdmin,
@@ -150,12 +156,10 @@ export const appRouter = router({
           observacao: input.observacao ?? null,
         });
 
-        const titulo = `Novo lançamento: ${lancamento.colaboradorNome} (${
-          lancamento.tipo === "ft" ? "FT" : "Freelancer"
-        })`;
+        const titulo = `Novo lançamento: ${lancamento.colaboradorNome} (${ROTULOS_TIPO[lancamento.tipo]})`;
         const conteudo = [
-          `Colaborador: ${lancamento.colaboradorNome}`,
-          `Tipo: ${lancamento.tipo === "ft" ? "FT (folga trabalhada)" : "Diária de freelancer"}`,
+          `Pessoa: ${lancamento.colaboradorNome}`,
+          `Vínculo: ${ROTULOS_TIPO[lancamento.tipo]}`,
           `Posto: ${lancamento.postoNome}`,
           `Data: ${lancamento.data}`,
           `Horário: ${lancamento.horaEntrada} às ${lancamento.horaSaida}`,
@@ -166,10 +170,10 @@ export const appRouter = router({
         try {
           await notifyOwner({ title: titulo, content: conteudo });
         } catch (erro) {
-          console.warn("[FT] Falha ao notificar o responsável:", erro);
+          console.warn("[Plantão] Falha ao notificar o responsável:", erro);
         }
 
-        // O comprovante do colaborador mostra apenas as horas: valores ficam no painel.
+        // O protocolo do colaborador mostra apenas as horas: valores ficam no painel.
         return {
           id: lancamento.id,
           minutosTrabalhados: lancamento.minutosTrabalhados,

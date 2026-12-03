@@ -19,6 +19,7 @@ import { trpc } from "@/lib/trpc";
 import { baixarCSV, numeroBR } from "@/lib/csv";
 import {
   ROTULOS_TIPO,
+  ROTULOS_TIPO_CURTO,
   formatarData,
   formatarHoras,
   formatarMoeda,
@@ -124,11 +125,11 @@ export function AbaLancamentos({
       return;
     }
     baixarCSV(
-      `lancamentos-ft-${new Date().toISOString().slice(0, 10)}.csv`,
+      `lancamentos-${new Date().toISOString().slice(0, 10)}.csv`,
       [
         "Data",
-        "Colaborador",
-        "Tipo",
+        "Pessoa",
+        "Vínculo",
         "Posto",
         "Chegada",
         "Saída",
@@ -143,7 +144,7 @@ export function AbaLancamentos({
       lancamentos.map(item => [
         formatarData(item.data),
         item.colaboradorNome,
-        item.tipo === "ft" ? "FT" : "Freelancer",
+        ROTULOS_TIPO[item.tipo],
         item.postoNome,
         item.horaEntrada,
         item.horaSaida,
@@ -239,7 +240,7 @@ export function AbaLancamentos({
           </div>
           <div>
             <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-colaborador">
-              Colaborador
+              Pessoa
             </label>
             <select
               id="f-colaborador"
@@ -264,7 +265,7 @@ export function AbaLancamentos({
           </div>
           <div>
             <label className="mb-1 block text-[12px] font-medium text-muted-foreground" htmlFor="f-tipo">
-              Tipo
+              Vínculo
             </label>
             <select
               id="f-tipo"
@@ -278,8 +279,8 @@ export function AbaLancamentos({
               }
             >
               <option value="">Todos</option>
-              <option value="ft">FT</option>
-              <option value="freelancer">Freelancer</option>
+              <option value="ft">Plantão extra</option>
+              <option value="freelancer">Prestador de serviço</option>
             </select>
           </div>
           <div>
@@ -311,7 +312,7 @@ export function AbaLancamentos({
               <input
                 id="f-busca"
                 className={campoCompacto + " pl-8"}
-                placeholder="Nome do colaborador ou posto"
+                placeholder="Nome da pessoa ou posto"
                 value={filtros.busca ?? ""}
                 onChange={evento =>
                   setFiltros({ ...filtros, busca: evento.target.value || undefined })
@@ -445,7 +446,7 @@ export function AbaLancamentos({
                     onChange={alternarTodos}
                   />
                 </th>
-                {["Data", "Colaborador", "Posto", "Jornada", "Horas", "Valor/h", "Total", "Status", ""].map(
+                {["Data", "Pessoa", "Posto", "Jornada", "Horas", "Valor/h", "Total", "Status", ""].map(
                   (titulo, indice) => (
                     <th
                       key={titulo + indice}
@@ -486,7 +487,7 @@ export function AbaLancamentos({
                       {item.colaboradorNome}
                     </p>
                     <p className="text-[11px] tracking-wide text-muted-foreground">
-                      {item.tipo === "ft" ? "FT" : "Freelancer"}
+                      {ROTULOS_TIPO_CURTO[item.tipo]}
                     </p>
                   </td>
                   <td className="px-3 py-2.5 text-[13px]">{item.postoNome}</td>
@@ -572,7 +573,7 @@ export function AbaLancamentos({
                     <p className="mx-auto mt-1 max-w-md text-[12.5px] text-muted-foreground">
                       {filtroEspecifico
                         ? "Ajuste o período ou limpe os filtros para ver tudo."
-                        : "Cadastre os postos e a equipe, depois envie o link do formulário para os colaboradores lançarem as FTs."}
+                        : "Cadastre os postos e a equipe, depois envie o link do formulário para a equipe registrar os plantões."}
                     </p>
                     <button
                       type="button"
@@ -590,7 +591,7 @@ export function AbaLancamentos({
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3">
           <p className="text-[11.5px] text-muted-foreground">
-            {ROTULOS_TIPO.ft} e diárias de freelancer. Clique em{" "}
+            Plantões extras e diárias de prestadores de serviço. Clique em{" "}
             <Pencil className="inline h-3 w-3" /> para corrigir valores.
           </p>
           <p className="numero-ponto text-[12px] font-bold ">

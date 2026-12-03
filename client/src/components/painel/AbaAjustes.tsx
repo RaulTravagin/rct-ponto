@@ -118,7 +118,7 @@ export function AbaAjustes() {
             </p>
             <p className="mt-0.5">
               Envie o endereço da página inicial para a equipe. Qualquer pessoa com o
-              link pode lançar uma FT, sem cadastro de usuário.
+              link pode registrar um plantão, sem cadastro de usuário.
             </p>
           </div>
           <div>

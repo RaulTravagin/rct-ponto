@@ -1,4 +1,8 @@
-# FT & Freelancer — Lançamentos
+# RCT Ponto — Registro de plantões e serviços
+
+Sistema interno em português para a equipe registrar plantões extras e diárias de
+prestadores de serviço (posto, data e horários), com painel protegido por senha para
+o gestor conferir valores, filtrar, exportar CSV e controlar pagamentos.
 
 React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
 

@@ -135,7 +135,7 @@ export function DialogoEdicao({
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="rotulo mb-1.5 block" htmlFor="ed-nome">
-                  Colaborador
+                  Pessoa
                 </label>
                 <input
                   id="ed-nome"
@@ -154,7 +154,7 @@ export function DialogoEdicao({
               </div>
               <div>
                 <label className="rotulo mb-1.5 block" htmlFor="ed-tipo">
-                  Tipo
+                  Vínculo
                 </label>
                 <select
                   id="ed-tipo"
@@ -167,8 +167,8 @@ export function DialogoEdicao({
                     }))
                   }
                 >
-                  <option value="ft">FT (folga trabalhada)</option>
-                  <option value="freelancer">Freelancer</option>
+                  <option value="ft">Plantão extra</option>
+                  <option value="freelancer">Prestador de serviço</option>
                 </select>
               </div>
             </div>

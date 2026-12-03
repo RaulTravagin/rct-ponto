@@ -35,7 +35,7 @@ export function AbaResumo({ resumo, totais, filtros, carregando }: Props) {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <TabelaResumo
-          titulo="Por colaborador"
+          titulo="Por pessoa"
           descricao="Quanto cada pessoa tem a receber no período filtrado."
           grupos={resumo.porColaborador}
           carregando={carregando}
@@ -52,7 +52,7 @@ export function AbaResumo({ resumo, totais, filtros, carregando }: Props) {
 
       <TabelaResumo
         titulo="Por dia"
-        descricao="Movimento diário de FTs e diárias, do mais recente para o mais antigo."
+        descricao="Movimento diário de plantões e serviços, do mais recente para o mais antigo."
         grupos={resumo.porDia}
         carregando={carregando}
         vazio="Nenhum dia com lançamentos."
